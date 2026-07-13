@@ -1,0 +1,9 @@
+{
+  "name": "ravikiran-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Ravikiran Vajjhala - Solutions Architect & Engineering Leader",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static site - no build needed'"
+  }
+}
