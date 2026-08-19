@@ -141,6 +141,10 @@
     {
       category: 'Leadership & Strategy',
       items: ['Technical Vision & Roadmap', 'Cross-functional Alignment', 'Stakeholder Influence (20+ partners)', 'Team Mentorship (15+ engineers)', 'Architecture Reviews', 'Agile / Scrum']
+    },
+    {
+      category: 'Product & Business',
+      items: ['Business-Tech Alignment', 'User Experience Strategy', 'Data-Driven Decision Making', 'Go-to-Market Enablement', 'Cost-Benefit Analysis']
     }
   ];
 
@@ -191,98 +195,137 @@
   ];
 
   // -------------------------------------------
+  // UTILITY FUNCTIONS
+  // -------------------------------------------
+
+  /**
+   * Throttle function to limit execution rate of expensive handlers
+   */
+  function throttle(fn, delay) {
+    let lastCall = 0;
+    return function (...args) {
+      const now = Date.now();
+      if (now - lastCall >= delay) {
+        lastCall = now;
+        fn.apply(this, args);
+      }
+    };
+  }
+
+  /**
+   * Sanitize text to prevent XSS when inserting into innerHTML.
+   * Data here is static/developer-controlled, but this protects
+   * against accidental injection if data sources change later.
+   */
+  function escapeHTML(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // -------------------------------------------
   // RENDER FUNCTIONS
   // -------------------------------------------
 
   function renderProjects() {
     const container = document.getElementById('projects-list');
     if (!container) return;
-    container.innerHTML = projects.map((p, i) => `
-      <div class="glass-card rounded-xl overflow-hidden card-hover fade-in-up">
-        <div class="p-8 cursor-pointer project-header" data-index="${i}">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-            <h3 class="text-xl font-bold">${p.title}</h3>
-            <span class="text-sm text-slate-500 font-mono whitespace-nowrap">${p.date}</span>
-          </div>
-          <p class="text-slate-400 mb-4">${p.summary}</p>
-          <div class="flex flex-wrap gap-2">
-            ${p.tech.map(t => `<span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">${t}</span>`).join('')}
-          </div>
-          <div class="mt-4 flex items-center gap-2 text-accent-dark text-sm font-medium">
-            <span class="expand-text">Show details</span>
-            <svg class="w-4 h-4 expand-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-          </div>
-        </div>
-        <div class="project-detail px-8 pb-8">
-          <div class="pt-4 border-t border-slate-700 space-y-6">
-            <div>
-              <h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">Context</h4>
-              <p class="text-slate-400 text-sm">${p.context}</p>
-            </div>
-            <div>
-              <h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">What I Did</h4>
-              <ul class="space-y-2">
-                ${p.actions.map(a => `<li class="text-slate-400 text-sm flex gap-2"><span class="text-accent-dark mt-1">›</span><span>${a}</span></li>`).join('')}
-              </ul>
-            </div>
-            <div>
-              <h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">Impact</h4>
-              <ul class="space-y-2">
-                ${p.impact.map(im => `<li class="text-slate-400 text-sm flex gap-2"><span class="text-green-400 mt-1">✓</span><span>${im}</span></li>`).join('')}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    `).join('');
+    container.innerHTML = projects.map(function (p, i) {
+      return '<div class="glass-card rounded-xl overflow-hidden card-hover fade-in-up">' +
+        '<div class="p-8 cursor-pointer project-header" role="button" tabindex="0" aria-expanded="false" data-index="' + i + '">' +
+          '<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">' +
+            '<h3 class="text-xl font-bold">' + escapeHTML(p.title) + '</h3>' +
+            '<span class="text-sm text-slate-500 font-mono whitespace-nowrap">' + escapeHTML(p.date) + '</span>' +
+          '</div>' +
+          '<p class="text-slate-400 mb-4">' + escapeHTML(p.summary) + '</p>' +
+          '<div class="flex flex-wrap gap-2">' +
+            p.tech.map(function (t) {
+              return '<span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">' + escapeHTML(t) + '</span>';
+            }).join('') +
+          '</div>' +
+          '<div class="mt-4 flex items-center gap-2 text-accent-dark text-sm font-medium">' +
+            '<span class="expand-text">Show details</span>' +
+            '<svg class="w-4 h-4 expand-arrow transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div class="project-detail px-8 pb-8" aria-hidden="true">' +
+          '<div class="pt-4 border-t border-slate-700 space-y-6">' +
+            '<div>' +
+              '<h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">Context</h4>' +
+              '<p class="text-slate-400 text-sm">' + escapeHTML(p.context) + '</p>' +
+            '</div>' +
+            '<div>' +
+              '<h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">What I Did</h4>' +
+              '<ul class="space-y-2">' +
+                p.actions.map(function (a) {
+                  return '<li class="text-slate-400 text-sm flex gap-2"><span class="text-accent-dark mt-1" aria-hidden="true">›</span><span>' + escapeHTML(a) + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+            '<div>' +
+              '<h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2">Impact</h4>' +
+              '<ul class="space-y-2">' +
+                p.impact.map(function (im) {
+                  return '<li class="text-slate-400 text-sm flex gap-2"><span class="text-green-400 mt-1" aria-hidden="true">✓</span><span>' + escapeHTML(im) + '</span></li>';
+                }).join('') +
+              '</ul>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
   }
 
   function renderSkills() {
     const container = document.getElementById('skills-grid');
     if (!container) return;
-    container.innerHTML = skills.map(s => `
-      <div class="fade-in-up">
-        <h3 class="text-lg font-semibold mb-4 text-accent-dark">${s.category}</h3>
-        <div class="flex flex-wrap gap-2">
-          ${s.items.map(item => `<span class="skill-pill">${item}</span>`).join('')}
-        </div>
-      </div>
-    `).join('');
+    container.innerHTML = skills.map(function (s) {
+      return '<div class="fade-in-up">' +
+        '<h3 class="text-lg font-semibold mb-4 text-accent-dark">' + escapeHTML(s.category) + '</h3>' +
+        '<div class="flex flex-wrap gap-2">' +
+          s.items.map(function (item) {
+            return '<span class="skill-pill">' + escapeHTML(item) + '</span>';
+          }).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
   }
 
   function renderProcess() {
     const container = document.getElementById('process-steps');
     if (!container) return;
-    container.innerHTML = processSteps.map((s, i) => `
-      <div class="fade-in-up glass-card rounded-xl p-6 text-center relative">
-        <div class="text-3xl font-bold text-accent-dark/30 mb-2">${s.number}</div>
-        <h3 class="text-lg font-bold mb-2">${s.title}</h3>
-        <p class="text-slate-400 text-sm">${s.desc}</p>
-        ${i < processSteps.length - 1 ? '<div class="hidden md:block absolute top-1/2 -right-2 w-4 h-0.5 bg-accent-dark/30"></div>' : ''}
-      </div>
-    `).join('');
+    container.innerHTML = processSteps.map(function (s, i) {
+      return '<div class="fade-in-up glass-card rounded-xl p-6 text-center relative">' +
+        '<div class="text-3xl font-bold text-accent-dark/30 mb-2">' + escapeHTML(s.number) + '</div>' +
+        '<h3 class="text-lg font-bold mb-2">' + escapeHTML(s.title) + '</h3>' +
+        '<p class="text-slate-400 text-sm">' + escapeHTML(s.desc) + '</p>' +
+        (i < processSteps.length - 1 ? '<div class="hidden md:block absolute top-1/2 -right-2 w-4 h-0.5 bg-accent-dark/30"></div>' : '') +
+      '</div>';
+    }).join('');
   }
 
   function renderTimeline() {
     const container = document.getElementById('timeline');
     if (!container) return;
-    const timelineHTML = timeline.map(t => `
-      <div class="relative pl-8 pb-12 fade-in-up">
-        <div class="timeline-dot"></div>
-        <div class="glass-card rounded-xl p-6">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">
-            <h3 class="text-lg font-bold">${t.company}</h3>
-            <span class="text-sm text-slate-500 font-mono">${t.period}</span>
-          </div>
-          <p class="text-accent-dark font-medium mb-1">${t.role}</p>
-          <p class="text-sm text-slate-500 mb-3">${t.location} · ${t.context}</p>
-          <ul class="space-y-2">
-            ${t.points.map(p => `<li class="text-slate-400 text-sm flex gap-2"><span class="text-accent-dark">›</span><span>${p}</span></li>`).join('')}
-          </ul>
-        </div>
-      </div>
-    `).join('');
-    container.innerHTML = `<div class="timeline-line"></div>${timelineHTML}`;
+    var timelineHTML = timeline.map(function (t) {
+      return '<div class="relative pl-8 pb-12 fade-in-up">' +
+        '<div class="timeline-dot"></div>' +
+        '<div class="glass-card rounded-xl p-6">' +
+          '<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 mb-2">' +
+            '<h3 class="text-lg font-bold">' + escapeHTML(t.company) + '</h3>' +
+            '<span class="text-sm text-slate-500 font-mono">' + escapeHTML(t.period) + '</span>' +
+          '</div>' +
+          '<p class="text-accent-dark font-medium mb-1">' + escapeHTML(t.role) + '</p>' +
+          '<p class="text-sm text-slate-500 mb-3">' + escapeHTML(t.location) + ' · ' + escapeHTML(t.context) + '</p>' +
+          '<ul class="space-y-2">' +
+            t.points.map(function (p) {
+              return '<li class="text-slate-400 text-sm flex gap-2"><span class="text-accent-dark" aria-hidden="true">›</span><span>' + escapeHTML(p) + '</span></li>';
+            }).join('') +
+          '</ul>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    container.innerHTML = '<div class="timeline-line"></div>' + timelineHTML;
   }
 
   // -------------------------------------------
@@ -291,17 +334,33 @@
 
   // Theme toggle
   function initTheme() {
-    const html = document.documentElement;
-    const saved = localStorage.getItem('theme');
+    var html = document.documentElement;
+    var saved = localStorage.getItem('theme');
+
+    // Respect system preference if no saved preference
+    if (!saved) {
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (!prefersDark) {
+        saved = 'light';
+      } else {
+        saved = 'dark';
+      }
+    }
+
     if (saved === 'light') {
       html.classList.remove('dark');
       html.classList.add('light');
+    } else {
+      html.classList.remove('light');
+      html.classList.add('dark');
     }
+
     updateThemeIcons();
+    updateBodyClasses();
   }
 
   function toggleTheme() {
-    const html = document.documentElement;
+    var html = document.documentElement;
     if (html.classList.contains('dark')) {
       html.classList.remove('dark');
       html.classList.add('light');
@@ -316,21 +375,21 @@
   }
 
   function updateThemeIcons() {
-    const html = document.documentElement;
-    const sunIcon = document.getElementById('sun-icon');
-    const moonIcon = document.getElementById('moon-icon');
+    var html = document.documentElement;
+    var sunIcon = document.getElementById('sun-icon');
+    var moonIcon = document.getElementById('moon-icon');
     if (html.classList.contains('light')) {
-      sunIcon && sunIcon.classList.remove('hidden');
-      moonIcon && moonIcon.classList.add('hidden');
+      if (sunIcon) sunIcon.classList.remove('hidden');
+      if (moonIcon) moonIcon.classList.add('hidden');
     } else {
-      sunIcon && sunIcon.classList.add('hidden');
-      moonIcon && moonIcon.classList.remove('hidden');
+      if (sunIcon) sunIcon.classList.add('hidden');
+      if (moonIcon) moonIcon.classList.remove('hidden');
     }
   }
 
   function updateBodyClasses() {
-    const html = document.documentElement;
-    const body = document.body;
+    var html = document.documentElement;
+    var body = document.body;
     if (html.classList.contains('light')) {
       body.style.backgroundColor = '#ffffff';
       body.style.color = '#1e293b';
@@ -340,137 +399,309 @@
     }
   }
 
-  // Navbar solid on scroll
+  // Navbar solid on scroll (throttled for performance)
   function initNavbar() {
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
+    var navbar = document.getElementById('navbar');
+    if (!navbar) return;
+
+    var handleScroll = throttle(function () {
       if (window.scrollY > 50) {
         navbar.classList.add('nav-solid');
       } else {
         navbar.classList.remove('nav-solid');
       }
-    });
+    }, 16); // ~60fps
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
   }
 
   // Mobile menu
   function initMobileMenu() {
-    const btn = document.getElementById('mobile-menu-btn');
-    const menu = document.getElementById('mobile-menu');
-    const close = document.getElementById('mobile-menu-close');
-    const links = document.querySelectorAll('.mobile-link');
+    var btn = document.getElementById('mobile-menu-btn');
+    var menu = document.getElementById('mobile-menu');
+    var close = document.getElementById('mobile-menu-close');
+    var links = document.querySelectorAll('.mobile-link');
+    var overlay = document.getElementById('mobile-menu-overlay');
 
-    btn && btn.addEventListener('click', () => menu.classList.add('open'));
-    close && close.addEventListener('click', () => menu.classList.remove('open'));
-    links.forEach(link => {
-      link.addEventListener('click', () => menu.classList.remove('open'));
+    function openMenu() {
+      if (menu) menu.classList.add('open');
+      if (overlay) overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+      if (menu) menu.classList.remove('open');
+      if (overlay) overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    if (btn) btn.addEventListener('click', openMenu);
+    if (close) close.addEventListener('click', closeMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    links.forEach(function (link) {
+      link.addEventListener('click', closeMenu);
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu && menu.classList.contains('open')) {
+        closeMenu();
+        if (btn) btn.focus();
+      }
     });
   }
 
   // Scroll animations
   function initScrollAnimations() {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+    if (!('IntersectionObserver' in window)) {
+      // Fallback: show everything immediately for older browsers
+      document.querySelectorAll('.fade-in-up').forEach(function (el) {
+        el.classList.add('visible');
+      });
+      return;
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
         }
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('.fade-in-up').forEach(function (el) {
+      observer.observe(el);
+    });
   }
 
   // Counter animation
   function initCounters() {
-    const counters = document.querySelectorAll('.counter');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+    if (!('IntersectionObserver' in window)) {
+      // Fallback: show final values immediately
+      document.querySelectorAll('.counter').forEach(function (el) {
+        var target = parseInt(el.dataset.target, 10);
+        el.textContent = formatCounterValue(target);
+      });
+      return;
+    }
+
+    var counters = document.querySelectorAll('.counter');
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.target);
+          var el = entry.target;
+          var target = parseInt(el.dataset.target, 10);
           animateCounter(el, target);
           observer.unobserve(el);
         }
       });
     }, { threshold: 0.5 });
 
-    counters.forEach(c => observer.observe(c));
+    counters.forEach(function (c) { observer.observe(c); });
+  }
+
+  function formatCounterValue(target) {
+    if (target >= 1000) {
+      return target.toLocaleString() + '+';
+    } else if (target === 90) {
+      return target + '%';
+    } else {
+      return target + '+';
+    }
   }
 
   function animateCounter(el, target) {
-    const duration = 2000;
-    const start = performance.now();
-    const suffix = target >= 1000 ? '+' : '+';
+    var duration = 2000;
+    var start = performance.now();
 
     function update(now) {
-      const elapsed = now - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // ease out cubic
-      const current = Math.floor(eased * target);
+      var elapsed = now - start;
+      var progress = Math.min(elapsed / duration, 1);
+      // Ease out cubic
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.floor(eased * target);
 
       if (target >= 1000) {
         el.textContent = current.toLocaleString() + '+';
+      } else if (target === 90) {
+        el.textContent = current + '%';
       } else {
-        el.textContent = current + (target === 90 ? '%' : '+');
+        el.textContent = current + '+';
       }
 
       if (progress < 1) {
         requestAnimationFrame(update);
+      } else {
+        // Ensure final value is exact
+        el.textContent = formatCounterValue(target);
       }
     }
 
     requestAnimationFrame(update);
   }
 
-  // Project expand/collapse
+  // Project expand/collapse with keyboard support
   function initProjectToggle() {
-    document.addEventListener('click', (e) => {
-      const header = e.target.closest('.project-header');
-      if (!header) return;
-      const card = header.closest('.glass-card');
-      const detail = card.querySelector('.project-detail');
-      const arrow = card.querySelector('.expand-arrow');
-      const text = card.querySelector('.expand-text');
+    function toggleProject(header) {
+      var card = header.closest('.glass-card');
+      if (!card) return;
+      var detail = card.querySelector('.project-detail');
+      var arrow = card.querySelector('.expand-arrow');
+      var text = card.querySelector('.expand-text');
 
       if (detail.classList.contains('expanded')) {
         detail.classList.remove('expanded');
-        arrow.style.transform = 'rotate(0deg)';
-        text.textContent = 'Show details';
+        detail.setAttribute('aria-hidden', 'true');
+        header.setAttribute('aria-expanded', 'false');
+        if (arrow) arrow.style.transform = 'rotate(0deg)';
+        if (text) text.textContent = 'Show details';
       } else {
         detail.classList.add('expanded');
-        arrow.style.transform = 'rotate(180deg)';
-        text.textContent = 'Hide details';
+        detail.setAttribute('aria-hidden', 'false');
+        header.setAttribute('aria-expanded', 'true');
+        if (arrow) arrow.style.transform = 'rotate(180deg)';
+        if (text) text.textContent = 'Hide details';
+      }
+    }
+
+    document.addEventListener('click', function (e) {
+      var header = e.target.closest('.project-header');
+      if (header) toggleProject(header);
+    });
+
+    // Keyboard support: Enter and Space to toggle
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        var header = e.target.closest('.project-header');
+        if (header) {
+          e.preventDefault();
+          toggleProject(header);
+        }
       }
     });
+  }
+
+  // Contact form enhancement
+  function initContactForm() {
+    var form = document.querySelector('form[action*="formspree"]');
+    if (!form) return;
+
+    form.addEventListener('submit', function (e) {
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (!submitBtn) return;
+
+      // Show loading state
+      var originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending...';
+      submitBtn.disabled = true;
+
+      // If using placeholder URL, prevent submission and show warning
+      if (form.action.includes('placeholder')) {
+        e.preventDefault();
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        showFormMessage(form, 'Please configure the form endpoint. See README for instructions.', 'warning');
+        return;
+      }
+
+      // For real submissions, handle response via fetch
+      e.preventDefault();
+      var formData = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      }).then(function (response) {
+        if (response.ok) {
+          form.reset();
+          showFormMessage(form, 'Message sent successfully! I\'ll get back to you soon.', 'success');
+        } else {
+          showFormMessage(form, 'Something went wrong. Please try again or email directly.', 'error');
+        }
+      }).catch(function () {
+        showFormMessage(form, 'Network error. Please check your connection and try again.', 'error');
+      }).finally(function () {
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+      });
+    });
+  }
+
+  function showFormMessage(form, message, type) {
+    // Remove existing message
+    var existing = form.querySelector('.form-message');
+    if (existing) existing.remove();
+
+    var msgEl = document.createElement('div');
+    msgEl.className = 'form-message mt-4 p-3 rounded-lg text-sm text-center';
+
+    if (type === 'success') {
+      msgEl.classList.add('bg-green-500/10', 'text-green-400', 'border', 'border-green-500/20');
+    } else if (type === 'error') {
+      msgEl.classList.add('bg-red-500/10', 'text-red-400', 'border', 'border-red-500/20');
+    } else {
+      msgEl.classList.add('bg-yellow-500/10', 'text-yellow-400', 'border', 'border-yellow-500/20');
+    }
+
+    msgEl.textContent = message;
+    msgEl.setAttribute('role', 'alert');
+    form.querySelector('.space-y-4').appendChild(msgEl);
+
+    // Auto-remove after 6 seconds
+    setTimeout(function () {
+      if (msgEl.parentNode) msgEl.remove();
+    }, 6000);
+  }
+
+  // Dynamic copyright year
+  function updateCopyrightYear() {
+    var footer = document.querySelector('footer p');
+    if (footer) {
+      var currentYear = new Date().getFullYear();
+      footer.innerHTML = footer.innerHTML.replace(/© \d{4}/, '© ' + currentYear);
+    }
   }
 
   // -------------------------------------------
   // LIGHT MODE STYLES
   // -------------------------------------------
   function applyLightModeStyles() {
-    const style = document.createElement('style');
+    // Prevent duplicate injection
+    if (document.getElementById('light-mode-overrides')) return;
+
+    var style = document.createElement('style');
     style.id = 'light-mode-overrides';
-    style.textContent = `
-      .light body, html.light body {
-        background-color: #ffffff !important;
-        color: #1e293b !important;
-      }
-      .light .text-slate-200, .light .dark\\:text-slate-200 { color: #1e293b !important; }
-      .light .text-slate-300, .light .dark\\:text-slate-300 { color: #374151 !important; }
-      .light .text-slate-400 { color: #6b7280 !important; }
-      .light .text-slate-500 { color: #9ca3af !important; }
-      .light .text-accent-dark, .light .dark\\:text-accent-dark { color: #0284c7 !important; }
-      .light .bg-navy, .light .dark\\:bg-navy { background-color: #ffffff !important; }
-      .light .bg-slate-900\\/50, .light .dark\\:bg-slate-900\\/50 { background-color: #f8fafc !important; }
-      .light .bg-slate-800 { background-color: #f1f5f9 !important; }
-      .light .border-slate-800, .light .dark\\:border-slate-800 { border-color: #e2e8f0 !important; }
-      .light .border-slate-700 { border-color: #e2e8f0 !important; }
-      .light .bg-accent-dark { background-color: #0284c7 !important; }
-      .light .hover\\:bg-slate-800:hover, .light .dark\\:hover\\:bg-slate-800:hover { background-color: #f1f5f9 !important; }
-      .light .bg-slate-900, .light .dark\\:bg-slate-900 { background-color: #ffffff !important; }
-      .light #navbar.nav-solid { background: rgba(255,255,255,0.95) !important; }
-      .light .text-accent-dark\\/30 { color: rgba(2, 132, 199, 0.3) !important; }
-      .light .bg-accent-dark\\/10 { background-color: rgba(2, 132, 199, 0.1) !important; }
-    `;
+    style.textContent = [
+      'html.light, html.light body {',
+      '  background-color: #ffffff !important;',
+      '  color: #1e293b !important;',
+      '}',
+      '.light .text-slate-200 { color: #1e293b !important; }',
+      '.light .text-slate-300 { color: #374151 !important; }',
+      '.light .text-slate-400 { color: #6b7280 !important; }',
+      '.light .text-slate-500 { color: #9ca3af !important; }',
+      '.light .text-accent-dark { color: #0284c7 !important; }',
+      '.light .bg-navy { background-color: #ffffff !important; }',
+      '.light .bg-slate-900\\/50 { background-color: #f8fafc !important; }',
+      '.light .bg-slate-800 { background-color: #f1f5f9 !important; }',
+      '.light .border-slate-800 { border-color: #e2e8f0 !important; }',
+      '.light .border-slate-700 { border-color: #e2e8f0 !important; }',
+      '.light .border-slate-600 { border-color: #d1d5db !important; }',
+      '.light .bg-accent-dark { background-color: #0284c7 !important; }',
+      '.light .hover\\:bg-slate-800:hover { background-color: #f1f5f9 !important; }',
+      '.light .bg-slate-900 { background-color: #ffffff !important; }',
+      '.light #navbar.nav-solid { background: rgba(255,255,255,0.95) !important; backdrop-filter: blur(12px); }',
+      '.light .text-accent-dark\\/30 { color: rgba(2, 132, 199, 0.3) !important; }',
+      '.light .bg-accent-dark\\/10 { background-color: rgba(2, 132, 199, 0.1) !important; }',
+      '.light .hover\\:text-accent-dark:hover { color: #0284c7 !important; }',
+      '.light .hover\\:border-accent-dark:hover { border-color: #0284c7 !important; }',
+      '.light .focus\\:border-accent-dark:focus { border-color: #0284c7 !important; }',
+      '.light .border-y { border-color: #e2e8f0 !important; }',
+      '.light .border-t { border-color: #e2e8f0 !important; }',
+      '.light footer { border-color: #e2e8f0 !important; }'
+    ].join('\n');
     document.head.appendChild(style);
   }
 
@@ -479,8 +710,8 @@
   // -------------------------------------------
 
   function init() {
-    initTheme();
     applyLightModeStyles();
+    initTheme();
     renderProjects();
     renderSkills();
     renderProcess();
@@ -488,18 +719,20 @@
     initNavbar();
     initMobileMenu();
     initProjectToggle();
+    initContactForm();
+    updateCopyrightYear();
 
     // Delay scroll animations to allow render
-    requestAnimationFrame(() => {
+    requestAnimationFrame(function () {
       initScrollAnimations();
       initCounters();
     });
 
     // Theme toggle buttons
-    const toggle = document.getElementById('theme-toggle');
-    const toggleMobile = document.getElementById('theme-toggle-mobile');
-    toggle && toggle.addEventListener('click', toggleTheme);
-    toggleMobile && toggleMobile.addEventListener('click', toggleTheme);
+    var toggle = document.getElementById('theme-toggle');
+    var toggleMobile = document.getElementById('theme-toggle-mobile');
+    if (toggle) toggle.addEventListener('click', toggleTheme);
+    if (toggleMobile) toggleMobile.addEventListener('click', toggleTheme);
   }
 
   if (document.readyState === 'loading') {
