@@ -217,10 +217,9 @@
    * Data here is static/developer-controlled, but this protects
    * against accidental injection if data sources change later.
    */
+  var escapeHTMLMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function escapeHTML(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
+    return String(str).replace(/[&<>"']/g, function (ch) { return escapeHTMLMap[ch]; });
   }
 
   // -------------------------------------------
@@ -427,6 +426,8 @@
       if (menu) menu.classList.add('open');
       if (overlay) overlay.classList.add('active');
       document.body.style.overflow = 'hidden';
+      // Focus first focusable element in menu
+      if (close) close.focus();
     }
 
     function closeMenu() {
@@ -436,7 +437,10 @@
     }
 
     if (btn) btn.addEventListener('click', openMenu);
-    if (close) close.addEventListener('click', closeMenu);
+    if (close) close.addEventListener('click', function () {
+      closeMenu();
+      btn.focus();
+    });
     if (overlay) overlay.addEventListener('click', closeMenu);
 
     links.forEach(function (link) {
@@ -450,6 +454,24 @@
         if (btn) btn.focus();
       }
     });
+
+    // Trap focus within mobile menu when open
+    if (menu) {
+      menu.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab' || !menu.classList.contains('open')) return;
+        var focusable = menu.querySelectorAll('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
   }
 
   // Scroll animations
@@ -481,7 +503,8 @@
       // Fallback: show final values immediately
       document.querySelectorAll('.counter').forEach(function (el) {
         var target = parseInt(el.dataset.target, 10);
-        el.textContent = formatCounterValue(target);
+        var suffix = el.dataset.suffix || '+';
+        el.textContent = formatCounterValue(target, suffix);
       });
       return;
     }
@@ -492,7 +515,8 @@
         if (entry.isIntersecting) {
           var el = entry.target;
           var target = parseInt(el.dataset.target, 10);
-          animateCounter(el, target);
+          var suffix = el.dataset.suffix || '+';
+          animateCounter(el, target, suffix);
           observer.unobserve(el);
         }
       });
@@ -501,17 +525,20 @@
     counters.forEach(function (c) { observer.observe(c); });
   }
 
-  function formatCounterValue(target) {
+  function formatCounterValue(target, suffix) {
     if (target >= 1000) {
-      return target.toLocaleString() + '+';
-    } else if (target === 90) {
-      return target + '%';
-    } else {
-      return target + '+';
+      return target.toLocaleString() + (suffix || '+');
     }
+    return target + (suffix || '+');
   }
 
-  function animateCounter(el, target) {
+  function animateCounter(el, target, suffix) {
+    // Respect reduced motion preference
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = formatCounterValue(target, suffix);
+      return;
+    }
+
     var duration = 2000;
     var start = performance.now();
 
@@ -523,18 +550,16 @@
       var current = Math.floor(eased * target);
 
       if (target >= 1000) {
-        el.textContent = current.toLocaleString() + '+';
-      } else if (target === 90) {
-        el.textContent = current + '%';
+        el.textContent = current.toLocaleString() + (suffix || '+');
       } else {
-        el.textContent = current + '+';
+        el.textContent = current + (suffix || '+');
       }
 
       if (progress < 1) {
         requestAnimationFrame(update);
       } else {
         // Ensure final value is exact
-        el.textContent = formatCounterValue(target);
+        el.textContent = formatCounterValue(target, suffix);
       }
     }
 
@@ -587,7 +612,70 @@
     var form = document.querySelector('form[action*="formspree"]');
     if (!form) return;
 
+    // Per-field validation
+    var fields = [
+      { id: 'contact-name', errorId: 'name-error', validate: function (v) { return v.trim().length >= 2 ? '' : 'Name must be at least 2 characters.'; } },
+      { id: 'contact-email', errorId: 'email-error', validate: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Please enter a valid email address.'; } },
+      { id: 'contact-message', errorId: 'message-error', validate: function (v) { return v.trim().length >= 10 ? '' : 'Message must be at least 10 characters.'; } }
+    ];
+
+    function showFieldError(field) {
+      var input = document.getElementById(field.id);
+      var error = document.getElementById(field.errorId);
+      if (!input || !error) return true;
+      var msg = field.validate(input.value);
+      if (msg) {
+        error.textContent = msg;
+        error.classList.remove('hidden');
+        input.classList.add('border-red-400');
+        input.setAttribute('aria-invalid', 'true');
+        return false;
+      } else {
+        error.textContent = '';
+        error.classList.add('hidden');
+        input.classList.remove('border-red-400');
+        input.removeAttribute('aria-invalid');
+        return true;
+      }
+    }
+
+    // Validate on blur for immediate feedback
+    fields.forEach(function (field) {
+      var input = document.getElementById(field.id);
+      if (input) {
+        input.addEventListener('blur', function () { showFieldError(field); });
+        input.addEventListener('input', function () {
+          // Clear error on input if previously invalid
+          if (input.getAttribute('aria-invalid')) {
+            showFieldError(field);
+          }
+        });
+      }
+    });
+
+    function validateAll() {
+      var allValid = true;
+      fields.forEach(function (field) {
+        if (!showFieldError(field)) allValid = false;
+      });
+      return allValid;
+    }
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!validateAll()) {
+        // Focus first invalid field
+        for (var i = 0; i < fields.length; i++) {
+          var input = document.getElementById(fields[i].id);
+          if (input && input.getAttribute('aria-invalid')) {
+            input.focus();
+            break;
+          }
+        }
+        return;
+      }
+
       var submitBtn = form.querySelector('button[type="submit"]');
       if (!submitBtn) return;
 
@@ -598,7 +686,6 @@
 
       // If using placeholder URL, prevent submission and show warning
       if (form.action.includes('placeholder')) {
-        e.preventDefault();
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
         showFormMessage(form, 'Please configure the form endpoint. See README for instructions.', 'warning');
@@ -606,7 +693,6 @@
       }
 
       // For real submissions, handle response via fetch
-      e.preventDefault();
       var formData = new FormData(form);
 
       fetch(form.action, {
@@ -657,10 +743,9 @@
 
   // Dynamic copyright year
   function updateCopyrightYear() {
-    var footer = document.querySelector('footer p');
-    if (footer) {
-      var currentYear = new Date().getFullYear();
-      footer.innerHTML = footer.innerHTML.replace(/© \d{4}/, '© ' + currentYear);
+    var yearEl = document.getElementById('copyright-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
     }
   }
 
@@ -710,29 +795,39 @@
   // -------------------------------------------
 
   function init() {
-    applyLightModeStyles();
-    initTheme();
-    renderProjects();
-    renderSkills();
-    renderProcess();
-    renderTimeline();
-    initNavbar();
-    initMobileMenu();
-    initProjectToggle();
-    initContactForm();
-    updateCopyrightYear();
+    try {
+      applyLightModeStyles();
+      initTheme();
+      renderProjects();
+      renderSkills();
+      renderProcess();
+      renderTimeline();
+      initNavbar();
+      initMobileMenu();
+      initProjectToggle();
+      initContactForm();
+      updateCopyrightYear();
 
-    // Delay scroll animations to allow render
-    requestAnimationFrame(function () {
-      initScrollAnimations();
-      initCounters();
-    });
+      // Delay scroll animations to allow render
+      requestAnimationFrame(function () {
+        initScrollAnimations();
+        initCounters();
+      });
 
-    // Theme toggle buttons
-    var toggle = document.getElementById('theme-toggle');
-    var toggleMobile = document.getElementById('theme-toggle-mobile');
-    if (toggle) toggle.addEventListener('click', toggleTheme);
-    if (toggleMobile) toggleMobile.addEventListener('click', toggleTheme);
+      // Theme toggle buttons
+      var toggle = document.getElementById('theme-toggle');
+      var toggleMobile = document.getElementById('theme-toggle-mobile');
+      if (toggle) toggle.addEventListener('click', toggleTheme);
+      if (toggleMobile) toggleMobile.addEventListener('click', toggleTheme);
+    } catch (err) {
+      // Ensure page is still usable if JS enhancement fails
+      document.querySelectorAll('.fade-in-up').forEach(function (el) {
+        el.classList.add('visible');
+      });
+      if (typeof console !== 'undefined' && console.error) {
+        console.error('Portfolio init error:', err);
+      }
+    }
   }
 
   if (document.readyState === 'loading') {
