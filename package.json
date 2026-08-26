@@ -1,17 +1,27 @@
 {
   "name": "ravikiran-portfolio",
-  "version": "1.0.0",
-  "description": "Portfolio website for Ravikiran Vajjhala - Solutions Architect & Engineering Leader",
+  "version": "2.0.0",
+  "description": "Portfolio website for Ravikiran Vajjhala - Solutions Architect & Engineering Leader. Features particle animations, command palette, PWA support, and modern glassmorphism UI.",
   "scripts": {
-    "dev": "npx serve .",
+    "dev": "npx serve . -l 3000",
     "build": "echo 'Static site - no build needed'",
     "lint:html": "npx htmlhint index.html",
     "lint:css": "npx stylelint \"styles/**/*.css\"",
-    "lint": "npm run lint:html && npm run lint:css"
+    "lint": "npm run lint:html && npm run lint:css",
+    "lighthouse": "npx lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html"
   },
   "devDependencies": {
     "htmlhint": "^1.1.4",
     "stylelint": "^16.6.1",
     "stylelint-config-standard": "^36.0.0"
-  }
+  },
+  "keywords": [
+    "portfolio",
+    "solutions-architect",
+    "pwa",
+    "glassmorphism",
+    "particles"
+  ],
+  "author": "Ravikiran Vajjhala",
+  "license": "MIT"
 }
