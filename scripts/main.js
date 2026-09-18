@@ -32,7 +32,13 @@
         'Zero operational overhead — fully autonomous processing'
       ],
       tech: ['AWS Lambda', 'S3', 'API Gateway', 'CloudFront', 'Angular 19', 'Node.js', 'Claude AI', 'Serverless'],
-      category: 'ai'
+      category: 'ai',
+      categoryLabel: 'AI/ML',
+      metrics: [
+        { value: '60%', label: 'Cost cut' },
+        { value: '<1hr', label: 'vs 2–3 weeks' },
+        { value: '50+', label: 'Enterprise accounts' }
+      ]
     },
     {
       title: 'SmartHelp — Cross-Product Contextual Guidance System',
@@ -50,7 +56,12 @@
         'Measurably improved user self-service capability'
       ],
       tech: ['Java', 'Angular', 'Spring Boot', 'REST APIs', 'Microservices'],
-      category: 'platform'
+      category: 'platform',
+      categoryLabel: 'Platform',
+      metrics: [
+        { value: '30%', label: 'Fewer Tier-1 tickets' },
+        { value: '60K+', label: 'Customers served' }
+      ]
     },
     {
       title: 'What\'s New — Release Communication Platform',
@@ -68,7 +79,12 @@
         'Serving thousands of enterprise users'
       ],
       tech: ['Java', 'Angular', 'REST APIs', 'Microservices'],
-      category: 'platform'
+      category: 'platform',
+      categoryLabel: 'Platform',
+      metrics: [
+        { value: '1', label: 'Unified feed' },
+        { value: '1000s', label: 'Users aligned' }
+      ]
     },
     {
       title: 'Survey Platform — Product Feedback & Decision Intelligence',
@@ -85,7 +101,12 @@
         'Enabled data-driven roadmap planning across product teams'
       ],
       tech: ['Java', 'Angular', 'MongoDB', 'REST APIs'],
-      category: 'analytics'
+      category: 'analytics',
+      categoryLabel: 'Analytics',
+      metrics: [
+        { value: '3', label: 'Roadmap decisions (FY22)' },
+        { value: 'Data', label: 'Driven prioritization' }
+      ]
     },
     {
       title: 'Data Migration Factory — Workflow Orchestration',
@@ -103,7 +124,12 @@
         'Standardized process for all customer migrations'
       ],
       tech: ['Java', 'Angular', 'Spring Boot', 'MongoDB', 'REST APIs'],
-      category: 'platform'
+      category: 'platform',
+      categoryLabel: 'Platform',
+      metrics: [
+        { value: '4+', label: 'Tools consolidated' },
+        { value: '1', label: 'Orchestration platform' }
+      ]
     },
     {
       title: 'Manufacturing & Supply Chain Analytics',
@@ -119,7 +145,12 @@
         'Reduced time to insight for manufacturing operations'
       ],
       tech: ['Java', 'Angular', 'SQL', 'REST APIs'],
-      category: 'analytics'
+      category: 'analytics',
+      categoryLabel: 'Analytics',
+      metrics: [
+        { value: '2', label: 'Systems merged' },
+        { value: '1', label: 'Executive dashboard' }
+      ]
     }
   ];
 
@@ -207,57 +238,11 @@
     }
   ];
 
-  const articles = [
-    {
-      title: 'Designing Self-Healing AI Pipelines at Enterprise Scale',
-      description: 'How I built a 4-layer error recovery chain that handles 80%+ AI failures autonomously without human intervention.',
-      tag: 'AI Engineering',
-      readTime: '8 min read',
-      date: '2024'
-    },
-    {
-      title: 'Serverless State Machines: Beyond the 15-Minute Limit',
-      description: 'A pattern for extending Lambda processing to 150+ minutes using self-invocation and state persistence.',
-      tag: 'Architecture',
-      readTime: '6 min read',
-      date: '2024'
-    },
-    {
-      title: 'The Business Case for AI: From $5K to $3 Per Run',
-      description: 'How to frame AI proposals for leadership — start with the cost of inaction, not the technology.',
-      tag: 'Strategy',
-      readTime: '5 min read',
-      date: '2024'
-    }
-  ];
-
-  const testimonials = [
-    {
-      quote: 'Ravi doesn\'t just solve technical problems — he identifies business opportunities others miss and delivers platforms that measurably impact the bottom line.',
-      author: 'Engineering Director',
-      role: 'Infor',
-      initials: 'ED'
-    },
-    {
-      quote: 'His ability to align 20+ stakeholders while maintaining architectural integrity is rare. He brings both vision and execution.',
-      author: 'Product Manager',
-      role: 'Infor',
-      initials: 'PM'
-    },
-    {
-      quote: 'The AI localization platform Ravi designed saved us weeks of manual work. His approach to cost optimization through prompt caching was brilliant.',
-      author: 'Senior Architect',
-      role: 'Infor',
-      initials: 'SA'
-    }
-  ];
-
   const commandItems = [
     { label: 'About', action: '#about', icon: 'user', shortcut: '' },
     { label: 'Projects', action: '#projects', icon: 'folder', shortcut: '' },
     { label: 'Skills', action: '#skills', icon: 'code', shortcut: '' },
     { label: 'Experience', action: '#experience', icon: 'briefcase', shortcut: '' },
-    { label: 'Articles', action: '#articles', icon: 'book', shortcut: '' },
     { label: 'Contact', action: '#contact', icon: 'mail', shortcut: '' },
     { label: 'Toggle Dark Mode', action: 'theme', icon: 'moon', shortcut: '' },
     { label: 'Download Resume', action: 'resume', icon: 'download', shortcut: '' },
@@ -360,6 +345,7 @@
     }
 
     function animate() {
+      if (!running) return;
       ctx.clearRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
 
       particles.forEach(p => {
@@ -393,9 +379,20 @@
       return;
     }
 
-    resize();
-    initParticleArray();
-    animate();
+    // Track running state so we never stack multiple RAF loops
+    var running = false;
+    var heroVisible = true;
+
+    function start() {
+      if (running || document.hidden || !heroVisible) return;
+      running = true;
+      animId = requestAnimationFrame(animate);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(animId);
+    }
 
     window.addEventListener('resize', debounce(() => {
       resize();
@@ -408,14 +405,41 @@
       mouseY = e.clientY - rect.top;
     });
 
-    // Pause when not visible
+    // Pause when the tab is hidden
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        cancelAnimationFrame(animId);
+        stop();
       } else {
-        animate();
+        start();
       }
     });
+
+    // Pause when the hero (the only place the canvas shows) is off-screen.
+    // Saves CPU/battery while the visitor reads the rest of the page.
+    if ('IntersectionObserver' in window) {
+      var heroObserver = new IntersectionObserver(function (entries) {
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) {
+          start();
+        } else {
+          stop();
+        }
+      }, { threshold: 0 });
+      heroObserver.observe(canvas);
+    }
+
+    // Defer the first frame to idle time so it never competes with the
+    // initial content paint. Falls back to a short timeout.
+    function begin() {
+      resize();
+      initParticleArray();
+      start();
+    }
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(begin, { timeout: 500 });
+    } else {
+      setTimeout(begin, 200);
+    }
   }
 
   // -------------------------------------------
@@ -693,18 +717,41 @@
   // RENDER FUNCTIONS
   // -------------------------------------------
 
+  // Honest fallback: if a data collection is empty (e.g. content not yet
+  // added), show a subtle placeholder rather than a blank section.
+  function renderFallbackIfEmpty(container, list, label) {
+    if (list && list.length) return false;
+    if (!container) return true;
+    container.innerHTML =
+      '<p class="data-fallback">' + escapeHTML(label) + ' will appear here soon.</p>';
+    return true;
+  }
+
   function renderProjects() {
     const container = document.getElementById('projects-list');
     if (!container) return;
+    if (renderFallbackIfEmpty(container, projects, 'Projects')) return;
     container.innerHTML = projects.map(function (p, i) {
       return '<div class="glass-card rounded-2xl overflow-hidden card-hover reveal-up" data-category="' + escapeHTML(p.category) + '">' +
         '<div class="p-8 cursor-pointer project-header" role="button" tabindex="0" aria-expanded="false" data-index="' + i + '">' +
-          '<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">' +
-            '<h3 class="text-xl font-bold">' + escapeHTML(p.title) + '</h3>' +
+          '<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-3">' +
+            '<div>' +
+              (p.categoryLabel ? '<span class="project-badge">' + escapeHTML(p.categoryLabel) + '</span>' : '') +
+              '<h3 class="text-xl font-bold mt-2">' + escapeHTML(p.title) + '</h3>' +
+            '</div>' +
             '<span class="text-sm text-slate-500 font-mono whitespace-nowrap">' + escapeHTML(p.date) + '</span>' +
           '</div>' +
-          '<p class="text-slate-400 mb-4">' + escapeHTML(p.summary) + '</p>' +
-          '<div class="flex flex-wrap gap-2">' +
+          '<p class="text-slate-400 mb-5">' + escapeHTML(p.summary) + '</p>' +
+          (p.metrics && p.metrics.length ?
+            '<div class="project-metrics" aria-label="Key outcomes">' +
+              p.metrics.map(function (m) {
+                return '<div class="project-metric">' +
+                  '<span class="project-metric-value">' + escapeHTML(m.value) + '</span>' +
+                  '<span class="project-metric-label">' + escapeHTML(m.label) + '</span>' +
+                '</div>';
+              }).join('') +
+            '</div>' : '') +
+          '<div class="flex flex-wrap gap-2 mt-5">' +
             p.tech.map(function (t) {
               return '<span class="text-xs px-2.5 py-1 rounded-full bg-white/5 text-slate-400 border border-white/10 font-medium">' + escapeHTML(t) + '</span>';
             }).join('') +
@@ -745,6 +792,7 @@
   function renderSkills() {
     const container = document.getElementById('skills-grid');
     if (!container) return;
+    if (renderFallbackIfEmpty(container, skills, 'Skills')) return;
     container.innerHTML = skills.map(function (s) {
       return '<div class="reveal-up glass-card rounded-2xl p-6 card-hover">' +
         '<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">' +
@@ -776,6 +824,7 @@
   function renderTimeline() {
     const container = document.getElementById('timeline');
     if (!container) return;
+    if (renderFallbackIfEmpty(container, timeline, 'Experience')) return;
     var timelineHTML = timeline.map(function (t) {
       return '<div class="relative pl-8 pb-12 reveal-up">' +
         '<div class="timeline-dot"></div>' +
@@ -797,43 +846,6 @@
     container.innerHTML = '<div class="timeline-line"></div>' + timelineHTML;
   }
 
-  function renderArticles() {
-    const container = document.getElementById('articles-grid');
-    if (!container) return;
-    container.innerHTML = articles.map(function (a) {
-      return '<article class="article-card reveal-up">' +
-        '<div class="flex items-center gap-3 mb-4">' +
-          '<span class="article-tag">' + escapeHTML(a.tag) + '</span>' +
-          '<span class="text-xs text-slate-500">' + escapeHTML(a.readTime) + '</span>' +
-        '</div>' +
-        '<h3 class="text-lg font-bold mb-3 leading-snug">' + escapeHTML(a.title) + '</h3>' +
-        '<p class="text-slate-400 text-sm leading-relaxed">' + escapeHTML(a.description) + '</p>' +
-        '<div class="mt-4 flex items-center gap-2 text-accent-dark text-sm font-medium">' +
-          '<span>Read insight</span>' +
-          '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-  }
-
-  function renderTestimonials() {
-    const container = document.getElementById('testimonials-grid');
-    if (!container) return;
-    container.innerHTML = testimonials.map(function (t) {
-      return '<div class="testimonial-card reveal-up">' +
-        '<svg class="quote-icon" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H0z"/></svg>' +
-        '<p class="text-slate-300 text-sm leading-relaxed mb-6 italic">"' + escapeHTML(t.quote) + '"</p>' +
-        '<div class="flex items-center gap-3">' +
-          '<div class="w-10 h-10 rounded-full bg-accent-dark/10 border border-accent-dark/20 flex items-center justify-center text-accent-dark font-bold text-sm">' + escapeHTML(t.initials) + '</div>' +
-          '<div>' +
-            '<p class="text-sm font-semibold">' + escapeHTML(t.author) + '</p>' +
-            '<p class="text-xs text-slate-500">' + escapeHTML(t.role) + '</p>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-
   // -------------------------------------------
   // PROJECT FILTER
   // -------------------------------------------
@@ -841,36 +853,77 @@
   function initProjectFilter() {
     const tabs = document.querySelectorAll('.filter-tab');
     const projectCards = () => document.querySelectorAll('#projects-list > div');
+    const countEl = document.getElementById('projects-count');
+    const emptyEl = document.getElementById('projects-empty');
+    const emptyReset = document.getElementById('projects-empty-reset');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const filter = tab.dataset.filter;
+    function applyFilter(tab) {
+      const filter = tab.dataset.filter;
 
-        // Update active tab
-        tabs.forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
-        tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
+      // Update active tab — synchronous, instant visual feedback
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
 
-        // Filter projects
-        projectCards().forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = '';
+      // Filter projects
+      var shown = 0;
+      projectCards().forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          shown++;
+          card.style.display = '';
+          if (reduceMotion) {
+            card.style.opacity = '';
+            card.style.transform = '';
+          } else {
             card.style.opacity = '0';
-            card.style.transform = 'translateY(20px)';
+            card.style.transform = 'translateY(12px)';
             requestAnimationFrame(() => {
-              card.style.transition = 'opacity 0.4s, transform 0.4s';
+              card.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
               card.style.opacity = '1';
               card.style.transform = 'translateY(0)';
             });
-          } else {
-            card.style.display = 'none';
           }
-        });
+        } else {
+          card.style.display = 'none';
+        }
       });
+
+      // Toggle the guiding empty state
+      if (emptyEl) {
+        if (shown === 0) {
+          emptyEl.hidden = false;
+          emptyEl.classList.remove('hidden');
+        } else {
+          emptyEl.hidden = true;
+          emptyEl.classList.add('hidden');
+        }
+      }
+
+      // Announce the result to assistive tech
+      if (countEl) {
+        var label = tab.textContent.trim();
+        countEl.textContent = shown === 0
+          ? 'No projects found in ' + label
+          : shown + (shown === 1 ? ' project' : ' projects') +
+            ' shown' + (filter === 'all' ? '' : ' in ' + label);
+      }
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => applyFilter(tab));
     });
+
+    // Empty-state reset returns to "All"
+    if (emptyReset) {
+      emptyReset.addEventListener('click', () => {
+        var allTab = document.querySelector('.filter-tab[data-filter="all"]');
+        if (allTab) applyFilter(allTab);
+      });
+    }
   }
 
   // -------------------------------------------
@@ -914,14 +967,23 @@
 
   function updateThemeIcons() {
     var html = document.documentElement;
+    var isLight = html.classList.contains('light');
     var sunIcon = document.getElementById('sun-icon');
     var moonIcon = document.getElementById('moon-icon');
-    if (html.classList.contains('light')) {
+    if (isLight) {
       if (sunIcon) sunIcon.classList.remove('hidden');
       if (moonIcon) moonIcon.classList.add('hidden');
     } else {
       if (sunIcon) sunIcon.classList.add('hidden');
       if (moonIcon) moonIcon.classList.remove('hidden');
+    }
+
+    // Announce current state + what the control will do to assistive tech.
+    var label = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+    var themeBtn = document.getElementById('theme-toggle');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
     }
   }
 
@@ -962,70 +1024,6 @@
     }, 100);
 
     window.addEventListener('scroll', highlightNav, { passive: true });
-  }
-
-  // Mobile menu
-  function initMobileMenu() {
-    var btn = document.getElementById('mobile-menu-btn');
-    var menu = document.getElementById('mobile-menu');
-    var close = document.getElementById('mobile-menu-close');
-    var links = document.querySelectorAll('.mobile-link');
-    var overlay = document.getElementById('mobile-menu-overlay');
-
-    function openMenu() {
-      if (menu) menu.classList.add('open');
-      if (overlay) {
-        overlay.style.opacity = '1';
-        overlay.style.pointerEvents = 'auto';
-      }
-      document.body.style.overflow = 'hidden';
-      if (close) close.focus();
-    }
-
-    function closeMenu() {
-      if (menu) menu.classList.remove('open');
-      if (overlay) {
-        overlay.style.opacity = '0';
-        overlay.style.pointerEvents = 'none';
-      }
-      document.body.style.overflow = '';
-    }
-
-    if (btn) btn.addEventListener('click', openMenu);
-    if (close) close.addEventListener('click', function () {
-      closeMenu();
-      btn.focus();
-    });
-    if (overlay) overlay.addEventListener('click', closeMenu);
-
-    links.forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && menu && menu.classList.contains('open')) {
-        closeMenu();
-        if (btn) btn.focus();
-      }
-    });
-
-    // Focus trap
-    if (menu) {
-      menu.addEventListener('keydown', function (e) {
-        if (e.key !== 'Tab' || !menu.classList.contains('open')) return;
-        var focusable = menu.querySelectorAll('button, a[href], input, textarea, [tabindex]:not([tabindex="-1"])');
-        if (focusable.length === 0) return;
-        var first = focusable[0];
-        var last = focusable[focusable.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      });
-    }
   }
 
   // Scroll reveal animations
@@ -1251,10 +1249,10 @@
           form.reset();
           showFormMessage(form, 'Message sent successfully! I\'ll get back to you soon.', 'success');
         } else {
-          showFormMessage(form, 'Something went wrong. Please try again or email directly.', 'error');
+          showFormMessage(form, 'That didn\'t go through. Give it another try in a moment.', 'error');
         }
       }).catch(function () {
-        showFormMessage(form, 'Network error. Please check your connection and try again.', 'error');
+        showFormMessage(form, 'Looks like the connection dropped. Check your network and try again.', 'error');
       }).finally(function () {
         if (submitText) submitText.textContent = 'Send Message';
         if (submitSpinner) submitSpinner.classList.add('hidden');
@@ -1267,35 +1265,39 @@
     var existing = form.querySelector('.form-message');
     if (existing) existing.remove();
 
+    var variant = type === 'success' ? 'success' : (type === 'error' ? 'error' : 'warning');
     var msgEl = document.createElement('div');
-    msgEl.className = 'form-message mt-4 p-4 rounded-lg text-sm text-center';
+    msgEl.className = 'form-message form-message--' + variant;
+    msgEl.setAttribute('role', 'alert');
 
-    if (type === 'success') {
-      msgEl.style.background = 'rgba(34, 197, 94, 0.1)';
-      msgEl.style.color = '#4ade80';
-      msgEl.style.border = '1px solid rgba(34, 197, 94, 0.2)';
-    } else if (type === 'error') {
-      msgEl.style.background = 'rgba(239, 68, 68, 0.1)';
-      msgEl.style.color = '#f87171';
-      msgEl.style.border = '1px solid rgba(239, 68, 68, 0.2)';
-    } else {
-      msgEl.style.background = 'rgba(234, 179, 8, 0.1)';
-      msgEl.style.color = '#facc15';
-      msgEl.style.border = '1px solid rgba(234, 179, 8, 0.2)';
+    var textEl = document.createElement('span');
+    textEl.textContent = message;
+    msgEl.appendChild(textEl);
+
+    // Errors stay recoverable: offer a direct email path that always works,
+    // even if the form endpoint is down.
+    if (variant === 'error') {
+      var link = document.createElement('a');
+      link.href = 'mailto:ravikiran.vajj@gmail.com';
+      link.className = 'form-message-action';
+      link.textContent = 'Email me directly instead';
+      msgEl.appendChild(link);
     }
 
-    msgEl.textContent = message;
-    msgEl.setAttribute('role', 'alert');
     form.querySelector('.space-y-5').appendChild(msgEl);
 
-    setTimeout(function () {
-      if (msgEl.parentNode) {
-        msgEl.style.opacity = '0';
-        msgEl.style.transform = 'translateY(-4px)';
-        msgEl.style.transition = 'opacity 0.3s, transform 0.3s';
-        setTimeout(() => msgEl.remove(), 300);
-      }
-    }, 6000);
+    // Only auto-dismiss the success message. Errors/warnings are actionable,
+    // so they stay until the user does something.
+    if (variant === 'success') {
+      setTimeout(function () {
+        if (msgEl.parentNode) {
+          msgEl.style.opacity = '0';
+          msgEl.style.transform = 'translateY(-4px)';
+          msgEl.style.transition = 'opacity 0.3s, transform 0.3s';
+          setTimeout(() => msgEl.remove(), 300);
+        }
+      }, 6000);
+    }
   }
 
   // Back to top
@@ -1316,63 +1318,151 @@
     }
   }
 
-  // Resume download (generates a text-based resume)
+  // Resume — opens a print-ready, well-designed layout and invokes the
+  // browser's native "Save as PDF". No third-party PDF dependency required.
   function generateResumePDF() {
-    // Create a simple downloadable text resume
-    const resumeContent = `RAVIKIRAN VAJJHALA
-Solutions Architect & Engineering Leader
-=====================================
+    var win = window.open('', '_blank');
+    if (!win) {
+      // Popup blocked — fall back to a plain-text download so the action
+      // still does something useful.
+      downloadResumeText();
+      return;
+    }
 
-Contact:
-- Email: ravikiran.vajj@gmail.com
-- Phone: +91 9885544550
-- LinkedIn: linkedin.com/in/ravi-kiran-vajjhala
+    var accent = '#0284c7';
+    var ink = '#0f172a';
+    var muted = '#475569';
 
-Summary:
-Systems thinker with 14+ years designing enterprise platforms that connect
-engineering decisions to business outcomes. Specializing in AI-powered systems,
-serverless architecture, and strategic technical leadership.
+    var html =
+'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">' +
+'<title>Ravikiran Vajjhala — Resume</title>' +
+'<link rel="preconnect" href="https://fonts.googleapis.com">' +
+'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' +
+'<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">' +
+'<style>' +
+'@page { size: A4; margin: 14mm 16mm; }' +
+'* { box-sizing: border-box; margin: 0; padding: 0; }' +
+'body { font-family: "Inter", system-ui, sans-serif; color: ' + ink + '; line-height: 1.5; font-size: 10.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }' +
+'.wrap { max-width: 780px; margin: 0 auto; }' +
+'header { border-bottom: 3px solid ' + accent + '; padding-bottom: 12px; margin-bottom: 16px; }' +
+'h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }' +
+'.role { font-size: 13px; font-weight: 600; color: ' + accent + '; margin-top: 2px; }' +
+'.contact { margin-top: 8px; font-size: 10px; color: ' + muted + '; display: flex; flex-wrap: wrap; gap: 4px 14px; font-family: "JetBrains Mono", monospace; }' +
+'.contact a { color: ' + muted + '; text-decoration: none; }' +
+'section { margin-bottom: 14px; }' +
+'h2 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: ' + accent + '; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; margin-bottom: 8px; }' +
+'p.summary { font-size: 10.5px; color: #1e293b; }' +
+'.job { margin-bottom: 10px; }' +
+'.job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }' +
+'.job-title { font-weight: 700; font-size: 11.5px; }' +
+'.job-meta { font-size: 9.5px; color: ' + muted + '; font-family: "JetBrains Mono", monospace; white-space: nowrap; }' +
+'.job-sub { font-size: 10px; color: ' + accent + '; font-weight: 600; margin: 1px 0 3px; }' +
+'.job-ctx { font-size: 9.5px; color: ' + muted + '; font-style: italic; margin-bottom: 4px; }' +
+'ul { list-style: none; }' +
+'li { position: relative; padding-left: 12px; margin-bottom: 2px; font-size: 10px; }' +
+'li::before { content: "▸"; position: absolute; left: 0; color: ' + accent + '; }' +
+'.skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }' +
+'.skill-row { font-size: 10px; }' +
+'.skill-cat { font-weight: 700; }' +
+'.metrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }' +
+'.metric { border: 1px solid #e2e8f0; border-radius: 6px; padding: 5px 10px; }' +
+'.metric b { display: block; font-size: 14px; color: ' + accent + '; }' +
+'.metric span { font-size: 8.5px; color: ' + muted + '; text-transform: uppercase; letter-spacing: 0.04em; }' +
+'@media print { .noprint { display: none !important; } body { font-size: 10px; } }' +
+'.noprint { position: fixed; top: 12px; right: 12px; display: flex; gap: 8px; }' +
+'.noprint button { font-family: "Inter", sans-serif; font-weight: 600; font-size: 12px; padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; }' +
+'.btn-print { background: ' + accent + '; color: #fff; }' +
+'.btn-close { background: #e2e8f0; color: ' + ink + '; }' +
+'</style></head><body><div class="wrap">' +
 
-Key Achievements:
-- Reduced localization costs from $5K+ to $2-3 per run using AI
-- Cut support tickets by 30% with contextual guidance system
-- Mentored 15+ engineers, aligned 20+ stakeholders
-- Serving 5000+ enterprise users across EMEA and APAC
+'<div class="noprint">' +
+'<button class="btn-print" onclick="window.print()">Save as PDF</button>' +
+'<button class="btn-close" onclick="window.close()">Close</button>' +
+'</div>' +
 
-Experience:
------------
-INFOR (India) Pvt Ltd | Principal Engineer, Systems & Strategy
-Nov 2016 - Present | Hyderabad
-- Designed and delivered 6+ platforms serving thousands of enterprise users
-- Drove AI-first content strategy and serverless architecture adoption
-- Led cross-product platform thinking and mentored engineering teams
+'<header>' +
+'<h1>Ravikiran Vajjhala</h1>' +
+'<div class="role">Solutions Architect &amp; Engineering Leader</div>' +
+'<div class="contact">' +
+'<a href="mailto:ravikiran.vajj@gmail.com">ravikiran.vajj@gmail.com</a>' +
+'<span>+91 9885544550</span>' +
+'<a href="https://www.linkedin.com/in/ravi-kiran-vajjhala">linkedin.com/in/ravi-kiran-vajjhala</a>' +
+'<span>Hyderabad, India</span>' +
+'</div></header>' +
 
-GENPACT India Pvt Ltd | Consultant, Solutions Design
-Dec 2012 - Oct 2016 | Hyderabad
-- Designed workflow automation platforms serving 10+ enterprise clients
-- Led cross-team architectural alignment across 2 engineering groups
+'<section><h2>Summary</h2><p class="summary">Systems thinker with 14+ years designing enterprise platforms that connect engineering decisions to business outcomes. Specializing in AI-powered systems, serverless architecture, and strategic technical leadership across enterprise SaaS (ERP, supply chain, process automation).</p>' +
+'<div class="metrics">' +
+'<div class="metric"><b>60%</b><span>Localization cost cut</span></div>' +
+'<div class="metric"><b>30%</b><span>Fewer support tickets</span></div>' +
+'<div class="metric"><b>15+</b><span>Engineers mentored</span></div>' +
+'<div class="metric"><b>20+</b><span>Stakeholders aligned</span></div>' +
+'</div></section>' +
 
-LGS Global / Melstar Info Tech | Associate > Senior Associate
-May 2010 - Nov 2012 | Hyderabad
-- Delivered web application solutions for medical research centres
+'<section><h2>Experience</h2>' +
+timeline.map(function (t) {
+  return '<div class="job">' +
+    '<div class="job-head"><span class="job-title">' + escapeHTML(t.company) + '</span>' +
+    '<span class="job-meta">' + escapeHTML(t.period) + ' · ' + escapeHTML(t.location) + '</span></div>' +
+    '<div class="job-sub">' + escapeHTML(t.role) + '</div>' +
+    '<div class="job-ctx">' + escapeHTML(t.context) + '</div>' +
+    '<ul>' + t.points.map(function (p) { return '<li>' + escapeHTML(p) + '</li>'; }).join('') + '</ul>' +
+  '</div>';
+}).join('') +
+'</section>' +
 
-Education:
-----------
-B.Tech (Information Technology) - Tirumala Engineering College, JNTU (2004-2008)
+'<section><h2>Selected Projects</h2>' +
+projects.slice(0, 4).map(function (p) {
+  return '<div class="job">' +
+    '<div class="job-head"><span class="job-title">' + escapeHTML(p.title) + '</span>' +
+    '<span class="job-meta">' + escapeHTML(p.date) + '</span></div>' +
+    '<ul><li>' + escapeHTML(p.summary) + '</li></ul>' +
+  '</div>';
+}).join('') +
+'</section>' +
 
-Technical Skills:
------------------
-Systems: System Design, Event-Driven Architecture, Serverless, Microservices
-AI: AI Pipeline Design, Prompt Engineering, GenAI Integration (Claude, Bedrock)
-Cloud: AWS Lambda, S3, API Gateway, CloudFront, DynamoDB, IAM
-Backend: Java, Spring Boot, Node.js, REST APIs, MongoDB, SQL
-Frontend: Angular 19, TypeScript, JavaScript
-Leadership: Technical Vision, Cross-functional Alignment, Team Mentorship
-`;
+'<section><h2>Technical Skills</h2><div class="skills-grid">' +
+skills.map(function (s) {
+  return '<div class="skill-row"><span class="skill-cat">' + escapeHTML(s.category) + ':</span> ' +
+    escapeHTML(s.items.join(', ')) + '</div>';
+}).join('') +
+'</div></section>' +
 
-    const blob = new Blob([resumeContent], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
+'<section><h2>Education</h2>' +
+'<div class="job"><div class="job-head"><span class="job-title">B.Tech, Information Technology</span>' +
+'<span class="job-meta">2004 – 2008</span></div>' +
+'<div class="job-sub">Tirumala Engineering College, JNTU — Hyderabad</div></div>' +
+'</section>' +
+
+'</div></body></html>';
+
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  }
+
+  // Plain-text fallback used only if the print window is blocked.
+  function downloadResumeText() {
+    var lines = [
+      'RAVIKIRAN VAJJHALA',
+      'Solutions Architect & Engineering Leader',
+      '',
+      'Email: ravikiran.vajj@gmail.com | Phone: +91 9885544550',
+      'LinkedIn: linkedin.com/in/ravi-kiran-vajjhala',
+      '',
+      'SUMMARY',
+      'Systems thinker with 14+ years designing enterprise platforms that connect',
+      'engineering decisions to business outcomes.',
+      ''
+    ];
+    timeline.forEach(function (t) {
+      lines.push(t.company + ' | ' + t.role);
+      lines.push(t.period + ' | ' + t.location);
+      t.points.forEach(function (p) { lines.push('- ' + p); });
+      lines.push('');
+    });
+    var blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
     a.href = url;
     a.download = 'Ravikiran_Vajjhala_Resume.txt';
     a.click();
@@ -1472,10 +1562,7 @@ Leadership: Technical Vision, Cross-functional Alignment, Team Mentorship
       renderSkills();
       renderProcess();
       renderTimeline();
-      renderArticles();
-      renderTestimonials();
       initNavbar();
-      initMobileMenu();
       initProjectToggle();
       initProjectFilter();
       initContactForm();
@@ -1498,11 +1585,9 @@ Leadership: Technical Vision, Cross-functional Alignment, Team Mentorship
         initCounters();
       });
 
-      // Theme toggle buttons
+      // Theme toggle button
       var toggle = document.getElementById('theme-toggle');
-      var toggleMobile = document.getElementById('theme-toggle-mobile');
       if (toggle) toggle.addEventListener('click', toggleTheme);
-      if (toggleMobile) toggleMobile.addEventListener('click', toggleTheme);
 
     } catch (err) {
       // Graceful degradation

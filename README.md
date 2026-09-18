@@ -150,7 +150,7 @@ These sections are defined directly in `index.html`:
 - Hero (name, title, tagline)
 - About Me (paragraphs)
 - Metrics (counter values via `data-target` attributes)
-- Education & Certifications
+- Education
 - Contact information
 - Footer text
 
