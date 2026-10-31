@@ -14,143 +14,129 @@
     {
       title: 'AI-Powered Content Localization Platform',
       date: 'Dec 2023 – Present',
-      summary: 'Replaced $5K+ manual translation runs with an AI system that delivers results in under 1 hour at $2-3 per run.',
-      context: 'Infor (a $3B+ enterprise SaaS company) needed to translate 3000+ process content entries into 7 languages. Manual translation took 2-3 weeks per language at $5K+ per run.',
+      summary: 'GenAI-based translation pipeline on AWS serverless that turns a 2–3 week manual translation cycle into a run of under an hour.',
+      context: 'Infor needed 3000+ process content entries translated into 7 languages. The manual process took 2–3 weeks per language and cost $5K+ per run.',
       actions: [
-        'Identified the gap in multilingual content delivery; proposed AI-powered solution to leadership and secured sponsorship',
-        'Designed end-to-end serverless architecture (Lambda + S3 + API Gateway + CloudFront)',
-        'Evaluated 3 architecture options (monolithic, containerized, serverless) — chose event-driven serverless for zero idle cost',
-        'Designed self-invocation state machine pattern extending processing from 15 min to 150+ min without infrastructure changes',
-        'Built 4-layer error recovery chain that handles 80%+ AI failures autonomously at zero extra cost',
-        'Engineered prompt caching strategy achieving 90% token cost reduction',
-        'Delivered stakeholder-facing UI with Angular 19 and enterprise design system'
+        'Proposed the AI-based approach to leadership and got sponsorship to build it',
+        'Designed the serverless architecture (Lambda, S3, API Gateway, CloudFront)',
+        'Compared monolithic, containerized, and serverless options; chose event-driven serverless because the workload is bursty and idle cost matters',
+        'Used a self-invoking Lambda state machine so long jobs (150+ min) run past the 15-minute Lambda limit without extra infrastructure',
+        'Built a 4-step retry and repair chain that recovers 80%+ of failed AI responses without manual work',
+        'Applied prompt caching, which cut token costs by about 90%',
+        'Built the review UI in Angular 19 on the company design system'
       ],
       impact: [
-        'Reduced localization time from 2-3 weeks to under 1 hour per language',
-        'Cut costs from $5K+ (human translators) to $2-3 per run',
-        'Serving 50+ enterprise accounts across EMEA and APAC',
-        'Zero operational overhead — fully autonomous processing'
+        'Translation turnaround went from 2–3 weeks to under 1 hour per language',
+        'AI processing costs about $2–3 per run, compared with $5K+ for a manual run; overall localization cost is down about 60%',
+        'Translated content is used by 50+ enterprise accounts across EMEA and APAC',
+        'Routine batches run unattended, with low ongoing maintenance'
       ],
       tech: ['AWS Lambda', 'S3', 'API Gateway', 'CloudFront', 'Angular 19', 'Node.js', 'Claude AI', 'Serverless'],
       category: 'ai',
       categoryLabel: 'AI/ML',
       metrics: [
-        { value: '60%', label: 'Cost cut' },
-        { value: '<1hr', label: 'vs 2–3 weeks' },
-        { value: '50+', label: 'Enterprise accounts' }
+        { value: '~60%', label: 'Lower localization cost' },
+        { value: '<1 hr', label: 'Down from 2–3 weeks' },
+        { value: '7', label: 'Languages' }
       ]
     },
     {
       title: 'SmartHelp — Cross-Product Contextual Guidance System',
       date: 'Feb 2022 – Present',
-      summary: 'Contextual help system that reduced Tier-1 support tickets by 30% across 60,000+ enterprise customers.',
-      context: 'Users of Infor\'s cloud ERP platform (60,000+ customers) relied heavily on support teams for product guidance, creating Tier-1 ticket volume.',
+      summary: 'In-app help that shows relevant documentation based on where the user is in the product. Tier-1 support tickets dropped about 30% after rollout.',
+      context: 'Users of Infor\'s cloud ERP products often contacted support for routine product guidance, which drove up Tier-1 ticket volume.',
       actions: [
-        'Conceived the idea and led end-to-end design — contextual help system that surfaces relevant documentation inside product workflows',
-        'Designed cross-product architecture serving multiple CloudSuite applications',
-        'Built platform that adapts content based on user context (which screen, which workflow, which product)'
+        'Proposed the idea and led the design of a help system that surfaces documentation inside product workflows',
+        'Designed it to work across multiple CloudSuite applications rather than one product',
+        'Matched content to the user\'s context: current screen, workflow, and product'
       ],
       impact: [
-        'Reduced Tier-1 support ticket volume by 30%',
-        'Serving thousands of enterprise users across multiple Infor products',
-        'Measurably improved user self-service capability'
+        'Tier-1 support tickets dropped about 30%',
+        'Used by thousands of enterprise users across several Infor products'
       ],
       tech: ['Java', 'Angular', 'Spring Boot', 'REST APIs', 'Microservices'],
       category: 'platform',
       categoryLabel: 'Platform',
       metrics: [
-        { value: '30%', label: 'Fewer Tier-1 tickets' },
-        { value: '60K+', label: 'Customers served' }
+        { value: '~30%', label: 'Fewer Tier-1 tickets' }
       ]
     },
     {
       title: 'What\'s New — Release Communication Platform',
       date: 'Feb 2022 – Present',
-      summary: 'Unified release communication across an entire enterprise SaaS ecosystem for thousands of users.',
-      context: 'Enterprise users subscribed to multiple Infor cloud products had no unified way to track product updates and releases.',
+      summary: 'A single feed of release notes across the Infor cloud products a customer subscribes to.',
+      context: 'Customers using several Infor cloud products had no single place to follow updates and releases.',
       actions: [
-        'Designed aggregation platform that consolidates release information across all subscribed cloud services',
-        'Built personalized delivery — users see only updates relevant to their subscriptions',
-        'Kept enterprise users informed and aligned on product evolution'
+        'Designed a service that collects release information from each subscribed cloud product',
+        'Filtered the feed by subscription so users only see updates that apply to them'
       ],
       impact: [
-        'Unified release communication across entire cloud ecosystem',
-        'Reduced user confusion during product updates',
-        'Serving thousands of enterprise users'
+        'One place for release updates instead of checking each product separately',
+        'Used by thousands of enterprise users'
       ],
       tech: ['Java', 'Angular', 'REST APIs', 'Microservices'],
       category: 'platform',
       categoryLabel: 'Platform',
-      metrics: [
-        { value: '1', label: 'Unified feed' },
-        { value: '1000s', label: 'Users aligned' }
-      ]
+      metrics: []
     },
     {
       title: 'Survey Platform — Product Feedback & Decision Intelligence',
       date: 'Jan 2020 – Apr 2022',
-      summary: 'Feedback platform that directly informed 3 major feature prioritization decisions in FY22.',
-      context: 'Product leadership needed structured user feedback to make data-driven roadmap decisions instead of relying on anecdotal input.',
+      summary: 'Survey tool for product owners. Its results fed into 3 feature prioritization decisions in FY22.',
+      context: 'Product leadership wanted structured user feedback for roadmap decisions instead of relying on anecdotes.',
       actions: [
-        'Designed survey platform enabling product owners to collect structured feedback',
-        'Built satisfaction trend visualization for leadership dashboards',
-        'Connected user sentiment directly to product prioritization workflows'
+        'Designed a survey platform that product owners could use to collect structured feedback',
+        'Built satisfaction trend charts for leadership dashboards',
+        'Made survey results available to the teams doing feature prioritization'
       ],
       impact: [
-        'Directly informed 3 major feature prioritization decisions in FY22',
-        'Enabled data-driven roadmap planning across product teams'
+        'Results were used in 3 feature prioritization decisions in FY22',
+        'Gave product teams regular feedback data for roadmap planning'
       ],
       tech: ['Java', 'Angular', 'MongoDB', 'REST APIs'],
       category: 'analytics',
       categoryLabel: 'Analytics',
       metrics: [
-        { value: '3', label: 'Roadmap decisions (FY22)' },
-        { value: 'Data', label: 'Driven prioritization' }
+        { value: '3', label: 'Roadmap decisions (FY22)' }
       ]
     },
     {
       title: 'Data Migration Factory — Workflow Orchestration',
       date: 'Jan 2019 – Mar 2021',
-      summary: 'Consolidated 4+ disconnected tools into a single orchestration platform for enterprise cloud migrations.',
-      context: 'Migrating enterprise customers from legacy on-premise systems to Infor\'s cloud platform involved fragmented manual processes across multiple disconnected tools.',
+      summary: 'Workflow tool that replaced 4+ separate tools used to run customer migrations to Infor\'s cloud.',
+      context: 'Moving customers from on-premise systems to Infor\'s cloud involved manual steps spread across several disconnected tools.',
       actions: [
-        'Designed unified orchestration framework replacing 4+ disconnected tools',
-        'Built end-to-end visibility from request intake through execution and monitoring',
-        'Reduced coordination overhead across multiple teams'
+        'Designed a single workflow covering request intake, execution, and monitoring',
+        'Replaced 4+ separate tools with that workflow',
+        'Gave the teams involved one shared view of each migration\'s status'
       ],
       impact: [
-        'Consolidated fragmented tooling into single platform',
-        'Improved migration visibility and reduced manual coordination',
-        'Standardized process for all customer migrations'
+        'Migration teams worked from one tool instead of several',
+        'Less manual coordination and a consistent process across customer migrations'
       ],
       tech: ['Java', 'Angular', 'Spring Boot', 'MongoDB', 'REST APIs'],
       category: 'platform',
       categoryLabel: 'Platform',
       metrics: [
-        { value: '4+', label: 'Tools consolidated' },
-        { value: '1', label: 'Orchestration platform' }
+        { value: '4+', label: 'Tools replaced' }
       ]
     },
     {
       title: 'Manufacturing & Supply Chain Analytics',
       date: 'Nov 2016 – Dec 2017',
-      summary: 'Unified analytics platform merging shop-floor and supply chain data for executive decision-making.',
-      context: 'Management needed consolidated KPI views combining data from shop-floor manufacturing systems and supply chain platforms.',
+      summary: 'Dashboards combining shop-floor and supply chain data into one set of KPIs for management.',
+      context: 'Management needed KPI views that combined data from shop-floor manufacturing systems and supply chain systems.',
       actions: [
-        'Designed consolidated analytics platform merging data from two enterprise systems',
-        'Built unified executive dashboards for management decision-making'
+        'Designed an analytics layer that merged data from the two systems',
+        'Built the management dashboards on top of it'
       ],
       impact: [
-        'Enabled data-driven supply chain decisions through unified KPIs',
-        'Reduced time to insight for manufacturing operations'
+        'Management could review manufacturing and supply chain KPIs in one place'
       ],
       tech: ['Java', 'Angular', 'SQL', 'REST APIs'],
       category: 'analytics',
       categoryLabel: 'Analytics',
-      metrics: [
-        { value: '2', label: 'Systems merged' },
-        { value: '1', label: 'Executive dashboard' }
-      ]
+      metrics: []
     }
   ];
 
@@ -163,7 +149,7 @@
     {
       category: 'AI & Intelligent Systems',
       icon: '&#9733;',
-      items: ['AI Pipeline Design', 'Prompt Engineering (Production-grade)', 'Multi-layer Error Recovery', 'Batch Orchestration', 'GenAI Integration (Claude, Bedrock)']
+      items: ['LLM Integration (Claude, Amazon Bedrock)', 'Prompt Engineering', 'Prompt Caching', 'Output Validation & Retry', 'Batch Processing']
     },
     {
       category: 'Cloud Platforms (AWS)',
@@ -183,21 +169,21 @@
     {
       category: 'Leadership & Strategy',
       icon: '&#9812;',
-      items: ['Technical Vision & Roadmap', 'Cross-functional Alignment', 'Stakeholder Influence (20+ partners)', 'Team Mentorship (15+ engineers)', 'Architecture Reviews', 'Agile / Scrum']
+      items: ['Technical Roadmaps', 'Cross-functional Collaboration', 'Stakeholder Management', 'Mentoring', 'Architecture Reviews', 'Agile / Scrum']
     },
     {
       category: 'Product & Business',
       icon: '&#9830;',
-      items: ['Business-Tech Alignment', 'User Experience Strategy', 'Data-Driven Decision Making', 'Go-to-Market Enablement', 'Cost-Benefit Analysis']
+      items: ['Requirements Analysis', 'Product Feedback & Metrics', 'Cost-Benefit Analysis']
     }
   ];
 
   const processSteps = [
-    { number: '01', title: 'Identify', desc: 'The business constraint — what\'s costing time, money, or opportunity?' },
-    { number: '02', title: 'Evaluate', desc: 'Architectural options — at least 2-3 approaches, scored on cost, complexity, reliability' },
-    { number: '03', title: 'Prove', desc: 'Build a proof-of-concept — demonstrate feasibility and win stakeholder buy-in' },
-    { number: '04', title: 'Deliver', desc: 'End-to-end — architecture through production, including UI and monitoring' },
-    { number: '05', title: 'Own', desc: 'The outcome — monitor adoption, iterate based on data, report impact' }
+    { number: '01', title: 'Understand', desc: 'Find the real constraint: what is costing time, money, or effort today?' },
+    { number: '02', title: 'Compare', desc: 'Sketch 2–3 approaches and weigh cost, complexity, and reliability' },
+    { number: '03', title: 'Prototype', desc: 'Build a small proof of concept to check the idea before committing' },
+    { number: '04', title: 'Deliver', desc: 'Take it through to production, including UI and monitoring' },
+    { number: '05', title: 'Follow up', desc: 'Track adoption after launch and adjust based on what the data shows' }
   ];
 
   const timeline = [
@@ -206,11 +192,11 @@
       role: 'Principal Engineer, Systems & Strategy',
       period: 'Nov 2016 – Present',
       location: 'Hyderabad',
-      context: '$3B+ enterprise SaaS company, ERP & supply chain software, 60,000+ customers globally',
+      context: 'Enterprise SaaS: ERP and supply chain software',
       points: [
-        'Designed and delivered 6+ platforms serving thousands of enterprise users',
-        'Drove AI-first content strategy, serverless architecture adoption, cross-product platform thinking',
-        'Mentored 15+ engineers, aligned 20+ stakeholders'
+        'Led design and delivery of six platforms, from manufacturing analytics to a GenAI localization pipeline',
+        'Introduced serverless and AI-assisted approaches for multilingual content delivery',
+        'Mentored 15+ engineers and worked with 20+ stakeholders across product and engineering teams'
       ]
     },
     {
@@ -218,11 +204,11 @@
       role: 'Consultant, Solutions Design',
       period: 'Dec 2012 – Oct 2016',
       location: 'Hyderabad',
-      context: 'Global professional services firm providing BPO and IT services to Fortune 500 clients',
+      context: 'Global professional services firm (BPO and IT services)',
       points: [
-        'Designed workflow automation platforms serving 10+ enterprise clients',
-        'Led cross-team architectural alignment across 2 engineering groups',
-        'Built invoice processing and case management systems with multi-step approval chains'
+        'Designed workflow automation solutions used by 10+ enterprise clients',
+        'Coordinated architecture decisions between 2 engineering groups',
+        'Built invoice processing and case management systems with multi-step approvals'
       ]
     },
     {
@@ -230,13 +216,18 @@
       role: 'Associate → Senior Associate',
       period: 'May 2010 – Nov 2012',
       location: 'Hyderabad',
-      context: 'IT services delivering custom web solutions for healthcare, research, and enterprise clients',
+      context: 'IT services: custom web applications for healthcare, research, and enterprise clients',
       points: [
-        'Delivered web application solutions for medical research centres',
-        'Translated domain requirements into technical implementations'
+        'Built web applications for medical research centres',
+        'Worked with domain experts to turn their requirements into working software'
       ]
     }
   ];
+
+  // Shared by the print resume and the plain-text fallback
+  const RESUME_SUMMARY = 'Principal Engineer with 14+ years in enterprise SaaS (ERP, supply chain, process automation). ' +
+    'Recent work includes a GenAI-based localization pipeline on AWS serverless and in-app help used across several Infor cloud products. ' +
+    'Works across architecture, delivery, and mentoring.';
 
   const commandItems = [
     { label: 'About', action: '#about', icon: 'user', shortcut: '' },
@@ -440,123 +431,6 @@
     } else {
       setTimeout(begin, 200);
     }
-  }
-
-  // -------------------------------------------
-  // TYPED TEXT EFFECT
-  // -------------------------------------------
-
-  function initTypedText() {
-    const container = document.querySelector('.typed-text');
-    if (!container) return;
-
-    const phrases = [
-      'Solutions Architect & Engineering Leader',
-      'AI Platform Designer',
-      'Enterprise Systems Thinker',
-      'Serverless Architecture Expert',
-      'Technical Strategy Driver'
-    ];
-
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let timeout;
-
-    function type() {
-      const currentPhrase = phrases[phraseIndex];
-
-      if (isDeleting) {
-        container.textContent = currentPhrase.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        container.textContent = currentPhrase.substring(0, charIndex + 1);
-        charIndex++;
-      }
-
-      let delay = isDeleting ? 30 : 60;
-
-      if (!isDeleting && charIndex === currentPhrase.length) {
-        delay = 2500;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        delay = 500;
-      }
-
-      timeout = setTimeout(type, delay);
-    }
-
-    // Start after a brief delay
-    setTimeout(type, 1000);
-
-    // Cleanup on page hide
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearTimeout(timeout);
-      } else {
-        timeout = setTimeout(type, 500);
-      }
-    });
-  }
-
-  // -------------------------------------------
-  // CUSTOM CURSOR
-  // -------------------------------------------
-
-  function initCustomCursor() {
-    // Only on desktop with fine pointer
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    const dot = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    if (!dot || !ring) return;
-
-    let cursorX = 0, cursorY = 0;
-    let dotX = 0, dotY = 0;
-    let ringX = 0, ringY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      cursorX = e.clientX;
-      cursorY = e.clientY;
-      dot.style.opacity = '1';
-      ring.style.opacity = '1';
-    });
-
-    document.addEventListener('mouseleave', () => {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-
-    // Hover effect on interactive elements
-    const hoverTargets = 'a, button, [role="button"], .project-header, .filter-tab, .skill-pill';
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest(hoverTargets)) {
-        document.body.classList.add('cursor-hover');
-      }
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest(hoverTargets)) {
-        document.body.classList.remove('cursor-hover');
-      }
-    });
-
-    function animateCursor() {
-      // Smooth follow
-      dotX += (cursorX - dotX) * 0.9;
-      dotY += (cursorY - dotY) * 0.9;
-      ringX += (cursorX - ringX) * 0.15;
-      ringY += (cursorY - ringY) * 0.15;
-
-      dot.style.transform = `translate(${dotX - 4}px, ${dotY - 4}px)`;
-      ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
-
-      requestAnimationFrame(animateCursor);
-    }
-
-    animateCursor();
   }
 
   // -------------------------------------------
@@ -1054,7 +928,7 @@
     if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('.counter').forEach(function (el) {
         var target = parseInt(el.dataset.target, 10);
-        var suffix = el.dataset.suffix || '+';
+        var suffix = counterSuffix(el);
         el.textContent = formatCounterValue(target, suffix);
       });
       return;
@@ -1066,7 +940,7 @@
         if (entry.isIntersecting) {
           var el = entry.target;
           var target = parseInt(el.dataset.target, 10);
-          var suffix = el.dataset.suffix || '+';
+          var suffix = counterSuffix(el);
           animateCounter(el, target, suffix);
           observer.unobserve(el);
         }
@@ -1076,11 +950,13 @@
     counters.forEach(function (c) { observer.observe(c); });
   }
 
+  // Default suffix is "+"; data-suffix="" explicitly means no suffix.
+  function counterSuffix(el) {
+    return el.dataset.suffix !== undefined ? el.dataset.suffix : '+';
+  }
+
   function formatCounterValue(target, suffix) {
-    if (target >= 1000) {
-      return target.toLocaleString() + (suffix || '+');
-    }
-    return target + (suffix || '+');
+    return (target >= 1000 ? target.toLocaleString() : String(target)) + suffix;
   }
 
   function animateCounter(el, target, suffix) {
@@ -1098,11 +974,7 @@
       var eased = 1 - Math.pow(1 - progress, 3);
       var current = Math.floor(eased * target);
 
-      if (target >= 1000) {
-        el.textContent = current.toLocaleString() + (suffix || '+');
-      } else {
-        el.textContent = current + (suffix || '+');
-      }
+      el.textContent = formatCounterValue(current, suffix);
 
       if (progress < 1) {
         requestAnimationFrame(update);
@@ -1390,12 +1262,12 @@
 '<span>Hyderabad, India</span>' +
 '</div></header>' +
 
-'<section><h2>Summary</h2><p class="summary">Systems thinker with 14+ years designing enterprise platforms that connect engineering decisions to business outcomes. Specializing in AI-powered systems, serverless architecture, and strategic technical leadership across enterprise SaaS (ERP, supply chain, process automation).</p>' +
+'<section><h2>Summary</h2><p class="summary">' + escapeHTML(RESUME_SUMMARY) + '</p>' +
 '<div class="metrics">' +
-'<div class="metric"><b>60%</b><span>Localization cost cut</span></div>' +
-'<div class="metric"><b>30%</b><span>Fewer support tickets</span></div>' +
+'<div class="metric"><b>~60%</b><span>Lower localization cost</span></div>' +
+'<div class="metric"><b>~30%</b><span>Fewer Tier-1 tickets</span></div>' +
+'<div class="metric"><b>7</b><span>Languages localized</span></div>' +
 '<div class="metric"><b>15+</b><span>Engineers mentored</span></div>' +
-'<div class="metric"><b>20+</b><span>Stakeholders aligned</span></div>' +
 '</div></section>' +
 
 '<section><h2>Experience</h2>' +
@@ -1450,8 +1322,7 @@ skills.map(function (s) {
       'LinkedIn: linkedin.com/in/ravi-kiran-vajjhala',
       '',
       'SUMMARY',
-      'Systems thinker with 14+ years designing enterprise platforms that connect',
-      'engineering decisions to business outcomes.',
+      RESUME_SUMMARY,
       ''
     ];
     timeline.forEach(function (t) {
@@ -1528,30 +1399,6 @@ skills.map(function (s) {
   }
 
   // -------------------------------------------
-  // EASTER EGG: Konami code
-  // -------------------------------------------
-  function initEasterEgg() {
-    const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    let konamiIndex = 0;
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === konamiCode[konamiIndex]) {
-        konamiIndex++;
-        if (konamiIndex === konamiCode.length) {
-          konamiIndex = 0;
-          document.body.style.transition = 'filter 0.5s';
-          document.body.style.filter = 'hue-rotate(180deg)';
-          setTimeout(() => {
-            document.body.style.filter = '';
-          }, 3000);
-        }
-      } else {
-        konamiIndex = 0;
-      }
-    });
-  }
-
-  // -------------------------------------------
   // INIT
   // -------------------------------------------
 
@@ -1571,11 +1418,8 @@ skills.map(function (s) {
       initSmoothScroll();
       initReadingProgress();
       initCommandPalette();
-      initCustomCursor();
-      initTypedText();
       initParticles();
       initLazyLoading();
-      initEasterEgg();
       updateCopyrightYear();
       registerServiceWorker();
 

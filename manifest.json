@@ -1,7 +1,7 @@
 {
   "name": "Ravikiran Vajjhala — Solutions Architect",
   "short_name": "RV Portfolio",
-  "description": "Portfolio of Ravikiran Vajjhala — Solutions Architect & Engineering Leader with 14+ years of enterprise platform experience.",
+  "description": "Portfolio of Ravikiran Vajjhala, Solutions Architect & Engineering Leader with 14+ years in enterprise SaaS.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",
@@ -14,18 +14,6 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/public/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/public/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
     }
   ],
   "categories": ["portfolio", "business"],

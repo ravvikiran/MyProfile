@@ -1,0 +1,13 @@
+# Files that should not be uploaded/served by Vercel
+INTERVIEW_PREP.md
+MLLiteracy.md
+DEPLOYMENT_GUIDE.md
+USERMANUAL.md
+README.md
+package.json
+package-lock.json
+netlify.toml
+node_modules
+.htmlhintrc
+.stylelintrc.json
+.vscode

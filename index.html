@@ -3,34 +3,57 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ravikiran Vajjhala — Solutions Architect & Engineering Leader</title>
-  <meta name="description" content="Portfolio of Ravikiran Vajjhala — Solutions Architect & Engineering Leader with 14+ years designing enterprise platforms that connect engineering decisions to business outcomes.">
-  <meta property="og:title" content="Ravikiran Vajjhala — Solutions Architect & Engineering Leader">
-  <meta property="og:description" content="14+ years building enterprise platforms where architecture decisions directly impact revenue, cost, and speed-to-market.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="/public/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ravikiran Vajjhala — Solutions Architect & Engineering Leader">
-  <meta name="twitter:description" content="14+ years building enterprise platforms where architecture decisions directly impact revenue, cost, and speed-to-market.">
+  <title>Ravikiran Vajjhala | Solutions Architect & Engineering Leader</title>
+  <meta name="description" content="Ravikiran Vajjhala, Solutions Architect and Principal Engineer at Infor. 14+ years building enterprise SaaS platforms, with recent work on AWS serverless and GenAI-based localization.">
+  <meta name="author" content="Ravikiran Vajjhala">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Ravikiran Vajjhala | Solutions Architect & Engineering Leader">
+  <meta property="og:description" content="14+ years building enterprise SaaS platforms. Recent work: AWS serverless and GenAI-based content localization.">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ravikiran Vajjhala | Solutions Architect & Engineering Leader">
+  <meta name="twitter:description" content="14+ years building enterprise SaaS platforms. Recent work: AWS serverless and GenAI-based content localization.">
   <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="public/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
+  <!-- Apply saved/system theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        var c = document.documentElement.classList;
+        c.remove('dark', 'light');
+        c.add(t === 'light' ? 'light' : 'dark');
+      } catch (e) { /* storage blocked: keep default */ }
+    })();
+  </script>
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ravikiran Vajjhala",
+    "jobTitle": "Solutions Architect & Engineering Leader",
+    "worksFor": { "@type": "Organization", "name": "Infor" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Tirumala Engineering College, JNTU" },
+    "knowsAbout": ["Solutions Architecture", "AWS Serverless", "Generative AI", "Enterprise SaaS", "Java", "Angular"],
+    "sameAs": ["https://www.linkedin.com/in/ravi-kiran-vajjhala"]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&family=JetBrains+Mono:wght@400..600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body class="bg-navy text-slate-200 font-sans antialiased selection:bg-accent-dark/30 selection:text-white">
 
   <!-- Reading Progress Bar -->
   <div id="reading-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-accent-dark via-purple-500 to-pink-500 z-[200] transition-all duration-150" style="width: 0%;" aria-hidden="true"></div>
-
-  <!-- Custom Cursor (desktop only) -->
-  <div id="cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
-  <div id="cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
 
   <!-- Skip to content for accessibility -->
   <a href="#about" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[300] focus:px-4 focus:py-2 focus:bg-accent-dark focus:text-navy focus:rounded-lg focus:font-semibold focus:shadow-lg">Skip to main content</a>
@@ -93,7 +116,7 @@
     <div class="max-w-7xl mx-auto px-6 py-20 w-full relative z-10">
       <div class="reveal-up">
         <!-- Status Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 mb-8 animate-pulse-slow">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-500/10 border border-green-500/20 mb-8">
           <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
           <span class="text-sm text-green-400 font-medium">Open to opportunities</span>
         </div>
@@ -115,14 +138,14 @@
           <span class="block text-white">Ravikiran</span>
           <span class="block bg-gradient-to-r from-accent-dark via-purple-400 to-pink-400 bg-clip-text text-transparent animate-gradient">Vajjhala</span>
         </h1>
-        <p class="text-xl md:text-2xl font-semibold text-accent-dark mb-6 font-display" id="hero-typed">
-          <span class="typed-text"></span><span class="typed-cursor">|</span>
+        <p class="text-xl md:text-2xl font-semibold text-accent-dark mb-6 font-display">
+          Solutions Architect &amp; Engineering Leader
         </p>
         <p class="text-lg md:text-xl text-slate-300 max-w-2xl mb-4 leading-relaxed">
-          I design systems that solve <em class="not-italic text-white font-medium">business problems</em> — not just technical ones.
+          I design and build enterprise SaaS platforms, most recently with AWS serverless and GenAI.
         </p>
         <p class="text-base text-slate-400 max-w-2xl mb-10">
-          14+ years building enterprise platforms where architecture decisions directly impact revenue, cost, and speed-to-market.
+          14+ years across ERP, supply chain, and process automation. Currently at Infor, Hyderabad.
         </p>
 
         <div class="flex flex-wrap gap-4">
@@ -153,30 +176,22 @@
   <section id="metrics" class="py-20 border-y border-white/5 relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-r from-accent-dark/5 via-purple-500/5 to-pink-500/5" aria-hidden="true"></div>
     <div class="max-w-7xl mx-auto px-6 relative">
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 text-center">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
         <div class="reveal-up metric-card">
           <div class="text-3xl md:text-4xl font-black text-white counter" data-target="14">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">Years Experience</div>
+          <div class="text-sm text-slate-400 mt-2 font-medium">Years in enterprise software</div>
         </div>
         <div class="reveal-up metric-card">
-          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="5000">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">Enterprise Users</div>
+          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="7" data-suffix="">0</div>
+          <div class="text-sm text-slate-400 mt-2 font-medium">Languages localized with AI</div>
         </div>
         <div class="reveal-up metric-card">
-          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="7">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">Languages Enabled</div>
-        </div>
-        <div class="reveal-up metric-card">
-          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="90" data-suffix="%">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">AI Cost Reduction</div>
+          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="30" data-suffix="%">0</div>
+          <div class="text-sm text-slate-400 mt-2 font-medium">Fewer Tier-1 tickets (SmartHelp)</div>
         </div>
         <div class="reveal-up metric-card">
           <div class="text-3xl md:text-4xl font-black text-white counter" data-target="15">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">Engineers Mentored</div>
-        </div>
-        <div class="reveal-up metric-card">
-          <div class="text-3xl md:text-4xl font-black text-white counter" data-target="20">0</div>
-          <div class="text-sm text-slate-400 mt-2 font-medium">Partners Aligned</div>
+          <div class="text-sm text-slate-400 mt-2 font-medium">Engineers mentored</div>
         </div>
       </div>
     </div>
@@ -190,13 +205,13 @@
         <h2 class="section-title">About Me</h2>
         <div class="space-y-6 text-slate-300 leading-relaxed text-base md:text-lg max-w-3xl">
           <p>
-            Systems thinker with 14+ years designing enterprise platforms that connect engineering decisions to business outcomes. I specialize in identifying high-impact opportunities — from proposing and delivering an AI-powered platform that cut localization costs by 60% to consolidating fragmented tooling into unified orchestration systems.
+            I'm an engineer with 14+ years in enterprise SaaS, currently a Principal Engineer at Infor. My recent work includes a GenAI-based localization platform on AWS serverless that brought translation turnaround from weeks to under an hour, and earlier, a workflow tool that replaced several disconnected migration tools.
           </p>
           <p>
-            I operate at the intersection of <span class="text-white font-medium">architecture</span>, <span class="text-white font-medium">product strategy</span>, and <span class="text-white font-medium">stakeholder alignment</span> across enterprise SaaS (ERP, supply chain, process automation).
+            Most of my work sits between <span class="text-white font-medium">architecture</span>, <span class="text-white font-medium">product</span>, and the <span class="text-white font-medium">teams</span> who have to build and run the system, across ERP, supply chain, and process automation.
           </p>
           <p>
-            I don't start with technology. I start with: <span class="highlight-text">What's the business constraint?</span> <span class="highlight-text">What's the cost of inaction?</span> <span class="highlight-text">What's the simplest architecture that scales?</span>
+            When I take on a problem I usually start with three questions: <span class="highlight-text">What's the actual constraint?</span> <span class="highlight-text">What does it cost to leave it alone?</span> <span class="highlight-text">What's the simplest design that will hold up?</span>
           </p>
         </div>
 
@@ -228,8 +243,8 @@
           <h3 class="text-xl font-bold mb-4 group-hover:text-accent-dark transition-colors">System Design & Architecture</h3>
           <ul class="space-y-3 text-slate-400 text-sm">
             <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Event-driven architectures, serverless patterns, state machine design</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Evaluating tradeoffs (cost vs. complexity vs. reliability)</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Scaling systems from zero-cost idle to burst workloads</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Weighing tradeoffs between cost, complexity, and reliability</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Serverless designs that cost little when idle and handle burst workloads</li>
           </ul>
         </div>
 
@@ -240,10 +255,10 @@
           </div>
           <h3 class="text-xl font-bold mb-4 group-hover:text-accent-dark transition-colors">AI-Integrated Platform Design</h3>
           <ul class="space-y-3 text-slate-400 text-sm">
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Production-grade GenAI systems (not just API wrappers)</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Multi-layer error recovery and self-correction loops</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Prompt engineering for structured, reliable output at scale</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Batch orchestration with cost optimization</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>GenAI features running in production, with validation around model output</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Retry and repair logic for malformed or failed AI responses</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Prompt design for structured, predictable output</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Batch processing with prompt caching to keep token costs down</li>
           </ul>
         </div>
 
@@ -254,10 +269,10 @@
           </div>
           <h3 class="text-xl font-bold mb-4 group-hover:text-accent-dark transition-colors">Strategic Technical Leadership</h3>
           <ul class="space-y-3 text-slate-400 text-sm">
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Translating business challenges into platform strategies</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Influencing stakeholders and aligning cross-functional teams</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Mentoring engineers on design thinking and architecture</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Defining success metrics and owning post-launch outcomes</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Turning business problems into technical plans teams can deliver</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Working with product, support, and engineering to agree on direction</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Mentoring engineers on design and architecture</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Defining success metrics and tracking results after launch</li>
           </ul>
         </div>
 
@@ -268,10 +283,10 @@
           </div>
           <h3 class="text-xl font-bold mb-4 group-hover:text-accent-dark transition-colors">Product & Business Thinking</h3>
           <ul class="space-y-3 text-slate-400 text-sm">
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Identifying high-value opportunities before being asked</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Building proof-of-concepts that secure stakeholder buy-in</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Data-driven roadmap influence through feedback platforms</li>
-            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Go-to-market enablement through technical delivery</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Spotting slow or costly processes and proposing fixes</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Building proofs of concept to test an idea before committing</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Using customer feedback data to inform roadmap decisions</li>
+            <li class="flex items-start gap-2"><span class="text-accent-dark mt-0.5">&#9656;</span>Cost-benefit analysis before choosing an approach</li>
           </ul>
         </div>
       </div>
@@ -284,7 +299,7 @@
       <div class="reveal-up">
         <span class="section-label">Portfolio</span>
         <h2 class="section-title">Key Projects</h2>
-        <p class="text-slate-400 mb-12 max-w-2xl">Systems I designed and delivered — each solving a real business problem with measurable outcomes.</p>
+        <p class="text-slate-400 mb-12 max-w-2xl">A selection of systems I've designed and delivered, with the problem each one addressed.</p>
       </div>
 
       <!-- Project filter tabs -->
@@ -336,7 +351,7 @@
       </div>
       <blockquote class="reveal-up glass-card rounded-2xl p-8 border-l-4 border-accent-dark italic text-slate-300 text-lg max-w-4xl relative">
         <svg class="absolute top-4 left-8 w-8 h-8 text-accent-dark/20" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H0z"/></svg>
-        <p class="relative z-10 pl-8">"AI doesn't replace engineering judgment — it amplifies it. The real value isn't calling an API. It's designing systems where AI outputs are validated, recovered, and made reliable at scale."</p>
+        <p class="relative z-10 pl-8">"Calling a model API is the easy part. Most of the work is validating what comes back, handling the failures, and keeping costs predictable."</p>
       </blockquote>
     </div>
   </section>
@@ -383,7 +398,7 @@
         <span class="section-label">Connect</span>
         <h2 class="section-title">Let's Talk</h2>
         <p class="text-slate-400 mb-10 max-w-2xl mx-auto">
-          I'm open to Solutions Architect, Staff/Principal Engineer, Engineering Manager, or Technical Product roles where system thinking and business alignment are valued.
+          I'm interested in Solutions Architect, Staff/Principal Engineer, Engineering Manager, and Technical Product roles.
         </p>
         <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12">
           <a href="mailto:ravikiran.vajj@gmail.com" class="contact-link">
@@ -436,7 +451,7 @@
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-4">
           <span class="text-2xl font-black bg-gradient-to-r from-accent-dark to-purple-400 bg-clip-text text-transparent">RV</span>
-          <p class="text-sm text-slate-500">Designed & built by Ravikiran Vajjhala &copy; <span id="copyright-year">2024</span></p>
+          <p class="text-sm text-slate-500">Designed & built by Ravikiran Vajjhala &copy; <span id="copyright-year">2026</span></p>
         </div>
         <div class="flex items-center gap-6">
           <a href="https://www.linkedin.com/in/ravi-kiran-vajjhala" target="_blank" rel="noopener noreferrer" class="text-sm text-slate-500 hover:text-accent-dark transition-colors">LinkedIn</a>

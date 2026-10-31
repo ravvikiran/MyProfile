@@ -315,7 +315,7 @@ netlify deploy --prod --dir .
 |---------|----------|
 | "Repository not found" when importing | Make sure the repo is public, or grant Vercel/Netlify access to private repos |
 | Site shows blank page after deploy | Check that the publish/output directory is set to `.` (dot) not `public` or `dist` |
-| CSS not loading on deployed site | Clear browser cache (Ctrl+Shift+R). Tailwind loads from CDN — verify internet access. |
+| CSS not loading on deployed site | Hard-refresh (Ctrl+Shift+R). If an old version persists, bump `CACHE_NAME` in `sw.js` and redeploy. |
 | Custom domain not working | DNS propagation can take up to 48 hours (usually 5-30 min). Verify records are correct. |
 | "Build failed" error | Ensure build command is empty — this is a static site with no build step |
 | Changes not showing after push | Check the deploy logs in Vercel/Netlify dashboard. Ensure you pushed to the `main` branch. |

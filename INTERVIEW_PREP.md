@@ -20,17 +20,19 @@
 <a name="positioning"></a>
 ## 1. Positioning — your 30-second pitch
 
-> "I'm a solutions architect and engineering leader with 14+ years building
-> enterprise SaaS platforms. What sets my work apart is that I start from the
-> business constraint, not the technology — I ask what's costing time, money, or
-> opportunity, then design the simplest architecture that scales. My most recent
-> work is an AI-powered localization platform that cut translation costs by ~60%
-> and turned a 2–3 week process into under an hour."
+> "I'm a Principal Engineer at Infor with 14+ years in enterprise SaaS. I tend to
+> start from the business problem, what's costing time or money, and then look
+> for the simplest design that will hold up. Most recently I built a GenAI-based
+> localization pipeline on AWS serverless. It took translation turnaround from
+> 2–3 weeks to under an hour and brought overall localization cost down by about 60%."
 
 **Three themes to keep returning to:**
-- **Business-first thinking** — architecture decisions tied to revenue, cost, speed.
-- **Production-grade AI** — not API wrappers; validation, recovery, cost control.
-- **Leadership through influence** — proposing ideas, winning sponsorship, aligning stakeholders, mentoring.
+- **Start from the problem** — tie design choices to cost, time, and reliability.
+- **AI that holds up in production** — validation, retries, and cost control around the model.
+- **Working through people** — proposing ideas, getting sponsorship, aligning teams, mentoring.
+
+> Keep this consistent with the website. The site now uses plainer wording; if an
+> interviewer has read it, matching their language helps.
 
 ---
 
@@ -40,7 +42,7 @@
 ### 2.1 AI-Powered Content Localization Platform  *(Dec 2023 – Present)*
 
 **Situation / Context**
-Infor (a $3B+ enterprise SaaS company) needed 3000+ process-content entries
+Infor needed 3000+ process-content entries
 translated into 7 languages. The manual path took 2–3 weeks per language and cost
 $5K+ per run. That's slow, expensive, and doesn't scale as content grows.
 
@@ -59,9 +61,11 @@ $5K+ per run. That's slow, expensive, and doesn't scale as content grows.
 
 **Result / Impact**
 - Localization time: **2–3 weeks → under 1 hour** per language.
-- Cost: **$5K+ per run → $2–3 per run** (~60% program cost reduction messaging).
-- Serving **50+ enterprise accounts** across EMEA and APAC.
-- **Zero operational overhead** — fully autonomous.
+- Cost: AI processing is **~$2–3 per run** vs **$5K+** for a manual run; overall
+  localization cost down **~60%**. Be ready to explain the gap between the two numbers
+  (what's in the 60%: review, engineering time, infrastructure, etc.).
+- Translated content used by **50+ enterprise accounts** across EMEA and APAC.
+- Routine batches run **unattended** with low ongoing maintenance.
 
 **Likely follow-ups & how to answer**
 - *"How does the self-invocation pattern work?"* → A Lambda persists its progress to
@@ -244,7 +248,7 @@ depth, so anchor every skill to a project.
 ## 4. Experience — narrative per role
 
 ### Infor (India) Pvt Ltd — Principal Engineer, Systems & Strategy  *(Nov 2016 – Present)*
-*$3B+ enterprise SaaS, ERP & supply chain, 60,000+ customers globally.*
+*Enterprise SaaS: ERP and supply chain software.*
 - Designed and delivered **6+ platforms** serving thousands of enterprise users.
 - Drove **AI-first content strategy**, serverless adoption, and cross-product platform thinking.
 - Mentored **15+ engineers**, aligned **20+ stakeholders**.

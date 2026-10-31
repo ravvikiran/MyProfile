@@ -168,10 +168,6 @@ body {
   .hero-orb {
     animation: none !important;
   }
-
-  .custom-cursor-dot, .custom-cursor-ring {
-    display: none !important;
-  }
 }
 
 /* --- Custom Scrollbar --- */
@@ -210,50 +206,6 @@ html.light ::selection {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 4px;
-}
-
-/* --- Custom Cursor --- */
-.custom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background: var(--color-accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0;
-  transition: opacity 0.3s, transform 0.1s;
-  mix-blend-mode: difference;
-}
-
-.custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid var(--color-accent);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  opacity: 0;
-  transition: opacity 0.3s, width 0.3s, height 0.3s, border-color 0.3s;
-  mix-blend-mode: difference;
-}
-
-.cursor-hover .custom-cursor-ring {
-  width: 56px;
-  height: 56px;
-  border-color: var(--color-purple);
-}
-
-/* Hide on touch devices */
-@media (hover: none) {
-  .custom-cursor-dot, .custom-cursor-ring {
-    display: none !important;
-  }
 }
 
 /* --- Reading Progress Bar --- */
@@ -654,20 +606,6 @@ html.light .command-palette-input-wrapper {
 .stagger-children .reveal-up:nth-child(5) { transition-delay: 240ms; }
 .stagger-children .reveal-up:nth-child(6) { transition-delay: 300ms; }
 .stagger-children .reveal-up:nth-child(7) { transition-delay: 360ms; }
-
-/* --- Typed Text Effect --- */
-.typed-cursor {
-  display: inline-block;
-  animation: blink 1s step-end infinite;
-  color: var(--color-accent);
-  font-weight: 300;
-  margin-left: 2px;
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
 
 /* --- Buttons --- */
 .btn-primary {
@@ -1361,8 +1299,7 @@ html.light .command-palette-kbd {
 /* --- Print Styles --- */
 @media print {
   nav, form, footer,
-  #command-palette, #reading-progress, .custom-cursor-dot,
-  .custom-cursor-ring, .hero-orb, #particle-canvas {
+  #command-palette, #reading-progress, .hero-orb, #particle-canvas {
     display: none !important;
   }
 
@@ -1693,6 +1630,7 @@ html.light .command-palette-kbd {
   .md\:flex { display: flex; }
   .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .md\:flex-row { flex-direction: row; }
   .md\:items-center { align-items: center; }

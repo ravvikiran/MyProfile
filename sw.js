@@ -1,10 +1,12 @@
 // Service Worker for Ravikiran Portfolio PWA
 // Cache-first strategy for static assets, network-first for HTML
 
-const CACHE_NAME = 'rv-portfolio-v2';
+// Bump this whenever site content changes so old caches are dropped.
+const CACHE_NAME = 'rv-portfolio-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/404.html',
   '/styles/main.css',
   '/scripts/main.js',
   '/public/favicon.svg',
@@ -52,8 +54,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match(request))
@@ -67,13 +71,17 @@ self.addEventListener('fetch', (event) => {
       if (cached) {
         // Revalidate in background
         fetch(request).then((response) => {
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, response));
+          if (response.ok) {
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, response));
+          }
         }).catch(() => {});
         return cached;
       }
       return fetch(request).then((response) => {
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+        }
         return response;
       });
     })

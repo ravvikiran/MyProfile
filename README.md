@@ -1,6 +1,6 @@
 # Ravikiran Vajjhala — Portfolio Website
 
-A modern, single-page portfolio website for a Solutions Architect & Engineering Leader. Built with plain HTML/CSS/JS and Tailwind CSS (via CDN) — no build step required.
+A single-page portfolio website for a Solutions Architect & Engineering Leader. Built with plain HTML, CSS, and JavaScript. No framework, no CDN CSS, no build step.
 
 ---
 
@@ -9,9 +9,10 @@ A modern, single-page portfolio website for a Solutions Architect & Engineering 
 | Layer | Technology |
 |-------|-----------|
 | Markup | HTML5 |
-| Styling | Tailwind CSS (CDN), Custom CSS |
+| Styling | Custom CSS with a small Tailwind-style utility subset (`styles/main.css`) |
 | Scripting | Vanilla JavaScript (ES6+) |
-| Fonts | Inter, JetBrains Mono (Google Fonts) |
+| Fonts | Inter, Space Grotesk, JetBrains Mono (Google Fonts, variable weights) |
+| Offline | Service worker (`sw.js`) + web app manifest |
 | Icons | Inline SVG (no icon library dependency) |
 | Deployment | Static — Vercel, Netlify, or any static host |
 
@@ -29,7 +30,7 @@ A modern, single-page portfolio website for a Solutions Architect & Engineering 
 
 ### Option 1: Open Directly in Browser
 
-Simply double-click `index.html` or open it in any browser. Everything loads from CDN — no server needed.
+Double-click `index.html` or open it in any browser. No server needed (the service worker only registers when served over http/https).
 
 ```
 # Windows
@@ -66,6 +67,9 @@ Then open `http://localhost:3000` (serve) or `http://localhost:8000` (python/php
 ```
 MyProfile/
 ├── index.html           # Main HTML — all sections defined here
+├── 404.html             # Not-found page
+├── sw.js                # Service worker (bump CACHE_NAME after content changes)
+├── manifest.json        # Web app manifest
 ├── styles/
 │   └── main.css         # Custom CSS (animations, glassmorphism, theme)
 ├── scripts/
@@ -74,7 +78,8 @@ MyProfile/
 │   └── favicon.svg      # Browser tab icon
 ├── package.json         # Minimal metadata for deployment platforms
 ├── vercel.json          # Vercel deployment configuration
-├── netlify.toml         # Netlify deployment configuration
+├── netlify.toml         # Netlify config (headers + blocks private .md files)
+├── .vercelignore        # Keeps private notes/tooling out of Vercel deploys
 ├── .gitignore           # Git ignore rules
 ├── README.md            # This file
 └── USERMANUAL.md        # End-user guide for managing the site
@@ -103,8 +108,8 @@ Or connect your GitHub repository to Vercel for automatic deployments on push.
 
 **Option A: Drag & Drop**
 1. Go to https://app.netlify.com/drop
-2. Drag the entire project folder onto the page
-3. Done — you'll get a live URL immediately
+2. Drag only the site files: `index.html`, `404.html`, `sw.js`, `manifest.json`, `netlify.toml`, `styles/`, `scripts/`, `public/`. Don't drop the whole folder; it would upload `node_modules/` and your private notes.
+3. You'll get a live URL immediately
 
 **Option B: CLI**
 ```bash
@@ -162,19 +167,7 @@ These sections are defined directly in `index.html`:
 
 ### Changing Colors
 
-The color palette is defined in the `<script>` tag in `index.html` (Tailwind config):
-
-```javascript
-colors: {
-  navy: '#0f172a',           // Dark mode background
-  accent: {
-    dark: '#38bdf8',         // Accent color (dark mode)
-    light: '#0284c7'         // Accent color (light mode)
-  }
-}
-```
-
-Additional color overrides are in `styles/main.css` and in the `applyLightModeStyles()` function in `scripts/main.js`.
+The color palette is defined as CSS custom properties (`--color-navy`, `--color-accent`, etc.) at the top of `styles/main.css`. Light-mode overrides live under `html.light` selectors in the same file.
 
 ### Adding a Custom Domain
 
@@ -186,10 +179,12 @@ Additional color overrides are in `styles/main.css` and in the `applyLightModeSt
 ## Performance
 
 - No heavy images — all icons are inline SVG
-- Tailwind CSS loaded from CDN with JIT compilation
-- Fonts loaded with `preconnect` for faster loading
-- Lazy scroll animations via IntersectionObserver
-- Target: Lighthouse 95+ on all metrics
+- No CSS framework download; one local stylesheet
+- Variable Google Fonts loaded with `preconnect` and `display=swap`
+- Theme applied before first paint (no light/dark flash)
+- Particle animation pauses off-screen and respects `prefers-reduced-motion`
+- JS/CSS are served with `must-revalidate`, so updates reach visitors on the next load
+- Run `npm run lighthouse` against `npm run dev` to check scores
 
 ---
 
@@ -208,7 +203,7 @@ Additional color overrides are in `styles/main.css` and in the `applyLightModeSt
 | Issue | Solution |
 |-------|---------|
 | Page is blank | Check browser console for JS errors. Ensure `scripts/main.js` is in the correct path. |
-| Styles not loading | Ensure internet connection (Tailwind loads from CDN). Check that `styles/main.css` path is correct. |
+| Styles not loading | Check that `styles/main.css` path is correct. If you see old content after a deploy, bump `CACHE_NAME` in `sw.js`. |
 | Counter not animating | Scroll the metrics section into view — counters trigger on scroll. |
 | Contact form not working | Replace the placeholder Formspree URL with your actual endpoint. |
 | Dark/light toggle not persisting | Ensure localStorage is enabled in your browser. |
