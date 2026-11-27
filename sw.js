@@ -2,12 +2,13 @@
 // Cache-first strategy for static assets, network-first for HTML
 
 // Bump this whenever site content changes so old caches are dropped.
-const CACHE_NAME = 'rv-portfolio-v3';
+const CACHE_NAME = 'rv-portfolio-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/404.html',
   '/styles/main.css',
+  '/scripts/content.js',
   '/scripts/main.js',
   '/public/favicon.svg',
   '/manifest.json'

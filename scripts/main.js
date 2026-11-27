@@ -10,224 +10,7 @@
   // DATA
   // -------------------------------------------
 
-  const projects = [
-    {
-      title: 'AI-Powered Content Localization Platform',
-      date: 'Dec 2023 – Present',
-      summary: 'GenAI-based translation pipeline on AWS serverless that turns a 2–3 week manual translation cycle into a run of under an hour.',
-      context: 'Infor needed 3000+ process content entries translated into 7 languages. The manual process took 2–3 weeks per language and cost $5K+ per run.',
-      actions: [
-        'Proposed the AI-based approach to leadership and got sponsorship to build it',
-        'Designed the serverless architecture (Lambda, S3, API Gateway, CloudFront)',
-        'Compared monolithic, containerized, and serverless options; chose event-driven serverless because the workload is bursty and idle cost matters',
-        'Used a self-invoking Lambda state machine so long jobs (150+ min) run past the 15-minute Lambda limit without extra infrastructure',
-        'Built a 4-step retry and repair chain that recovers 80%+ of failed AI responses without manual work',
-        'Applied prompt caching, which cut token costs by about 90%',
-        'Built the review UI in Angular 19 on the company design system'
-      ],
-      impact: [
-        'Translation turnaround went from 2–3 weeks to under 1 hour per language',
-        'AI processing costs about $2–3 per run, compared with $5K+ for a manual run; overall localization cost is down about 60%',
-        'Translated content is used by 50+ enterprise accounts across EMEA and APAC',
-        'Routine batches run unattended, with low ongoing maintenance'
-      ],
-      tech: ['AWS Lambda', 'S3', 'API Gateway', 'CloudFront', 'Angular 19', 'Node.js', 'Claude AI', 'Serverless'],
-      category: 'ai',
-      categoryLabel: 'AI/ML',
-      metrics: [
-        { value: '~60%', label: 'Lower localization cost' },
-        { value: '<1 hr', label: 'Down from 2–3 weeks' },
-        { value: '7', label: 'Languages' }
-      ]
-    },
-    {
-      title: 'SmartHelp — Cross-Product Contextual Guidance System',
-      date: 'Feb 2022 – Present',
-      summary: 'In-app help that shows relevant documentation based on where the user is in the product. Tier-1 support tickets dropped about 30% after rollout.',
-      context: 'Users of Infor\'s cloud ERP products often contacted support for routine product guidance, which drove up Tier-1 ticket volume.',
-      actions: [
-        'Proposed the idea and led the design of a help system that surfaces documentation inside product workflows',
-        'Designed it to work across multiple CloudSuite applications rather than one product',
-        'Matched content to the user\'s context: current screen, workflow, and product'
-      ],
-      impact: [
-        'Tier-1 support tickets dropped about 30%',
-        'Used by thousands of enterprise users across several Infor products'
-      ],
-      tech: ['Java', 'Angular', 'Spring Boot', 'REST APIs', 'Microservices'],
-      category: 'platform',
-      categoryLabel: 'Platform',
-      metrics: [
-        { value: '~30%', label: 'Fewer Tier-1 tickets' }
-      ]
-    },
-    {
-      title: 'What\'s New — Release Communication Platform',
-      date: 'Feb 2022 – Present',
-      summary: 'A single feed of release notes across the Infor cloud products a customer subscribes to.',
-      context: 'Customers using several Infor cloud products had no single place to follow updates and releases.',
-      actions: [
-        'Designed a service that collects release information from each subscribed cloud product',
-        'Filtered the feed by subscription so users only see updates that apply to them'
-      ],
-      impact: [
-        'One place for release updates instead of checking each product separately',
-        'Used by thousands of enterprise users'
-      ],
-      tech: ['Java', 'Angular', 'REST APIs', 'Microservices'],
-      category: 'platform',
-      categoryLabel: 'Platform',
-      metrics: []
-    },
-    {
-      title: 'Survey Platform — Product Feedback & Decision Intelligence',
-      date: 'Jan 2020 – Apr 2022',
-      summary: 'Survey tool for product owners. Its results fed into 3 feature prioritization decisions in FY22.',
-      context: 'Product leadership wanted structured user feedback for roadmap decisions instead of relying on anecdotes.',
-      actions: [
-        'Designed a survey platform that product owners could use to collect structured feedback',
-        'Built satisfaction trend charts for leadership dashboards',
-        'Made survey results available to the teams doing feature prioritization'
-      ],
-      impact: [
-        'Results were used in 3 feature prioritization decisions in FY22',
-        'Gave product teams regular feedback data for roadmap planning'
-      ],
-      tech: ['Java', 'Angular', 'MongoDB', 'REST APIs'],
-      category: 'analytics',
-      categoryLabel: 'Analytics',
-      metrics: [
-        { value: '3', label: 'Roadmap decisions (FY22)' }
-      ]
-    },
-    {
-      title: 'Data Migration Factory — Workflow Orchestration',
-      date: 'Jan 2019 – Mar 2021',
-      summary: 'Workflow tool that replaced 4+ separate tools used to run customer migrations to Infor\'s cloud.',
-      context: 'Moving customers from on-premise systems to Infor\'s cloud involved manual steps spread across several disconnected tools.',
-      actions: [
-        'Designed a single workflow covering request intake, execution, and monitoring',
-        'Replaced 4+ separate tools with that workflow',
-        'Gave the teams involved one shared view of each migration\'s status'
-      ],
-      impact: [
-        'Migration teams worked from one tool instead of several',
-        'Less manual coordination and a consistent process across customer migrations'
-      ],
-      tech: ['Java', 'Angular', 'Spring Boot', 'MongoDB', 'REST APIs'],
-      category: 'platform',
-      categoryLabel: 'Platform',
-      metrics: [
-        { value: '4+', label: 'Tools replaced' }
-      ]
-    },
-    {
-      title: 'Manufacturing & Supply Chain Analytics',
-      date: 'Nov 2016 – Dec 2017',
-      summary: 'Dashboards combining shop-floor and supply chain data into one set of KPIs for management.',
-      context: 'Management needed KPI views that combined data from shop-floor manufacturing systems and supply chain systems.',
-      actions: [
-        'Designed an analytics layer that merged data from the two systems',
-        'Built the management dashboards on top of it'
-      ],
-      impact: [
-        'Management could review manufacturing and supply chain KPIs in one place'
-      ],
-      tech: ['Java', 'Angular', 'SQL', 'REST APIs'],
-      category: 'analytics',
-      categoryLabel: 'Analytics',
-      metrics: []
-    }
-  ];
-
-  const skills = [
-    {
-      category: 'Systems & Architecture',
-      icon: '&#9670;',
-      items: ['System Design', 'Event-Driven Architecture', 'Serverless Patterns', 'Scalability & Cost Optimization', 'State Machine Design', 'Microservices']
-    },
-    {
-      category: 'AI & Intelligent Systems',
-      icon: '&#9733;',
-      items: ['LLM Integration (Claude, Amazon Bedrock)', 'Prompt Engineering', 'Prompt Caching', 'Output Validation & Retry', 'Batch Processing']
-    },
-    {
-      category: 'Cloud Platforms (AWS)',
-      icon: '&#9729;',
-      items: ['Lambda', 'S3', 'API Gateway', 'CloudFront', 'Step Functions', 'DynamoDB', 'IAM & Security', 'Infrastructure as Code']
-    },
-    {
-      category: 'Backend',
-      icon: '&#9881;',
-      items: ['Java', 'Spring Boot', 'Node.js', 'REST APIs', 'MongoDB', 'SQL', 'DynamoDB']
-    },
-    {
-      category: 'Frontend',
-      icon: '&#9638;',
-      items: ['Angular 19', 'TypeScript', 'JavaScript', 'HTML5 / CSS3', 'Enterprise UI Systems']
-    },
-    {
-      category: 'Leadership & Strategy',
-      icon: '&#9812;',
-      items: ['Technical Roadmaps', 'Cross-functional Collaboration', 'Stakeholder Management', 'Mentoring', 'Architecture Reviews', 'Agile / Scrum']
-    },
-    {
-      category: 'Product & Business',
-      icon: '&#9830;',
-      items: ['Requirements Analysis', 'Product Feedback & Metrics', 'Cost-Benefit Analysis']
-    }
-  ];
-
-  const processSteps = [
-    { number: '01', title: 'Understand', desc: 'Find the real constraint: what is costing time, money, or effort today?' },
-    { number: '02', title: 'Compare', desc: 'Sketch 2–3 approaches and weigh cost, complexity, and reliability' },
-    { number: '03', title: 'Prototype', desc: 'Build a small proof of concept to check the idea before committing' },
-    { number: '04', title: 'Deliver', desc: 'Take it through to production, including UI and monitoring' },
-    { number: '05', title: 'Follow up', desc: 'Track adoption after launch and adjust based on what the data shows' }
-  ];
-
-  const timeline = [
-    {
-      company: 'Infor (India) Pvt Ltd',
-      role: 'Principal Engineer, Systems & Strategy',
-      period: 'Nov 2016 – Present',
-      location: 'Hyderabad',
-      context: 'Enterprise SaaS: ERP and supply chain software',
-      points: [
-        'Led design and delivery of six platforms, from manufacturing analytics to a GenAI localization pipeline',
-        'Introduced serverless and AI-assisted approaches for multilingual content delivery',
-        'Mentored 15+ engineers and worked with 20+ stakeholders across product and engineering teams'
-      ]
-    },
-    {
-      company: 'Genpact India Pvt Ltd',
-      role: 'Consultant, Solutions Design',
-      period: 'Dec 2012 – Oct 2016',
-      location: 'Hyderabad',
-      context: 'Global professional services firm (BPO and IT services)',
-      points: [
-        'Designed workflow automation solutions used by 10+ enterprise clients',
-        'Coordinated architecture decisions between 2 engineering groups',
-        'Built invoice processing and case management systems with multi-step approvals'
-      ]
-    },
-    {
-      company: 'LGS Global / Melstar Info Tech',
-      role: 'Associate → Senior Associate',
-      period: 'May 2010 – Nov 2012',
-      location: 'Hyderabad',
-      context: 'IT services: custom web applications for healthcare, research, and enterprise clients',
-      points: [
-        'Built web applications for medical research centres',
-        'Worked with domain experts to turn their requirements into working software'
-      ]
-    }
-  ];
-
-  // Shared by the print resume and the plain-text fallback
-  const RESUME_SUMMARY = 'Principal Engineer with 14+ years in enterprise SaaS (ERP, supply chain, process automation). ' +
-    'Recent work includes a GenAI-based localization pipeline on AWS serverless and in-app help used across several Infor cloud products. ' +
-    'Works across architecture, delivery, and mentoring.';
+  const { projects, skills, processSteps, timeline, RESUME_SUMMARY } = window.SITE_CONTENT;
 
   const commandItems = [
     { label: 'About', action: '#about', icon: 'user', shortcut: '' },
@@ -463,8 +246,26 @@
     if (!palette || !input || !results) return;
 
     let activeIndex = 0;
+    let returnFocusTo = null;
+
+    function setActive(items, idx) {
+      items.forEach(function (el, i) {
+        var on = i === idx;
+        el.classList.toggle('active', on);
+        el.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      activeIndex = idx;
+      var cur = items[idx];
+      if (cur) {
+        input.setAttribute('aria-activedescendant', cur.id);
+        cur.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+    }
 
     function open() {
+      returnFocusTo = document.activeElement;
       palette.classList.add('open');
       palette.setAttribute('aria-hidden', 'false');
       input.value = '';
@@ -477,6 +278,8 @@
       palette.classList.remove('open');
       palette.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (returnFocusTo && typeof returnFocusTo.focus === 'function') returnFocusTo.focus();
+      returnFocusTo = null;
     }
 
     function executeCommand(item) {
@@ -511,12 +314,14 @@
     function renderResults(items) {
       activeIndex = 0;
       results.innerHTML = items.map((item, i) =>
-        `<div class="command-result-item ${i === 0 ? 'active' : ''}" data-index="${i}" role="option">
+        `<div class="command-result-item ${i === 0 ? 'active' : ''}" id="cmd-opt-${i}" data-index="${i}" role="option" aria-selected="${i === 0 ? 'true' : 'false'}">
           <span class="command-icon">${getIcon(item.icon)}</span>
           <span>${escapeHTML(item.label)}</span>
           ${item.shortcut ? `<span class="command-shortcut">${escapeHTML(item.shortcut)}</span>` : ''}
         </div>`
       ).join('');
+      if (items.length) input.setAttribute('aria-activedescendant', 'cmd-opt-0');
+      else input.removeAttribute('aria-activedescendant');
     }
 
     function filterResults(query) {
@@ -537,16 +342,19 @@
       const items = results.querySelectorAll('.command-result-item');
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        items[activeIndex]?.classList.remove('active');
-        activeIndex = (activeIndex + 1) % items.length;
-        items[activeIndex]?.classList.add('active');
-        items[activeIndex]?.scrollIntoView({ block: 'nearest' });
+        if (items.length) setActive(items, (activeIndex + 1) % items.length);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        items[activeIndex]?.classList.remove('active');
-        activeIndex = (activeIndex - 1 + items.length) % items.length;
-        items[activeIndex]?.classList.add('active');
-        items[activeIndex]?.scrollIntoView({ block: 'nearest' });
+        if (items.length) setActive(items, (activeIndex - 1 + items.length) % items.length);
+      } else if (e.key === 'Home' && items.length) {
+        e.preventDefault();
+        setActive(items, 0);
+      } else if (e.key === 'End' && items.length) {
+        e.preventDefault();
+        setActive(items, items.length - 1);
+      } else if (e.key === 'Tab') {
+        // Focus trap: the input is the only focusable control in the dialog
+        e.preventDefault();
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (currentFiltered[activeIndex]) {
@@ -635,7 +443,7 @@
             '<svg class="w-4 h-4 expand-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>' +
           '</div>' +
         '</div>' +
-        '<div class="project-detail px-8 pb-8" aria-hidden="true">' +
+        '<div class="project-detail px-8 pb-8" aria-hidden="true" inert>' +
           '<div class="pt-4 border-t border-white/5 space-y-6">' +
             '<div>' +
               '<h4 class="text-sm font-semibold text-accent-dark uppercase tracking-wide mb-2 font-mono">Context</h4>' +
@@ -742,6 +550,7 @@
       });
       tab.classList.add('active');
       tab.setAttribute('aria-selected', 'true');
+      tabs.forEach(t => t.setAttribute('tabindex', t === tab ? '0' : '-1'));
 
       // Filter projects
       var shown = 0;
@@ -788,7 +597,22 @@
     }
 
     tabs.forEach(tab => {
+      tab.setAttribute('tabindex', tab.classList.contains('active') ? '0' : '-1');
       tab.addEventListener('click', () => applyFilter(tab));
+      tab.addEventListener('keydown', (e) => {
+        var list = Array.prototype.slice.call(tabs);
+        var i = list.indexOf(tab);
+        var next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % list.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + list.length) % list.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = list.length - 1;
+        if (next > -1) {
+          e.preventDefault();
+          applyFilter(list[next]);
+          list[next].focus();
+        }
+      });
     });
 
     // Empty-state reset returns to "All"
@@ -998,12 +822,14 @@
       if (detail.classList.contains('expanded')) {
         detail.classList.remove('expanded');
         detail.setAttribute('aria-hidden', 'true');
+        detail.setAttribute('inert', '');
         header.setAttribute('aria-expanded', 'false');
         if (arrow) arrow.style.transform = 'rotate(0deg)';
         if (text) text.textContent = 'Show details';
       } else {
         detail.classList.add('expanded');
         detail.setAttribute('aria-hidden', 'false');
+        detail.removeAttribute('inert');
         header.setAttribute('aria-expanded', 'true');
         if (arrow) arrow.style.transform = 'rotate(180deg)';
         if (text) text.textContent = 'Hide details';
@@ -1257,7 +1083,6 @@
 '<div class="role">Solutions Architect &amp; Engineering Leader</div>' +
 '<div class="contact">' +
 '<a href="mailto:ravikiran.vajj@gmail.com">ravikiran.vajj@gmail.com</a>' +
-'<span>+91 9885544550</span>' +
 '<a href="https://www.linkedin.com/in/ravi-kiran-vajjhala">linkedin.com/in/ravi-kiran-vajjhala</a>' +
 '<span>Hyderabad, India</span>' +
 '</div></header>' +
@@ -1318,7 +1143,7 @@ skills.map(function (s) {
       'RAVIKIRAN VAJJHALA',
       'Solutions Architect & Engineering Leader',
       '',
-      'Email: ravikiran.vajj@gmail.com | Phone: +91 9885544550',
+      'Email: ravikiran.vajj@gmail.com',
       'LinkedIn: linkedin.com/in/ravi-kiran-vajjhala',
       '',
       'SUMMARY',

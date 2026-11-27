@@ -101,7 +101,7 @@ At the bottom of the page, there's a contact form with three fields:
 
 Click **"Send Message"** to submit. The form sends to Formspree (a third-party form service) — no backend server is needed.
 
-You can also reach out directly via the email, phone, and LinkedIn links displayed above the form.
+You can also reach out directly via the email and LinkedIn links displayed above the form.
 
 ---
 
@@ -244,7 +244,7 @@ Open `index.html` and search for these elements in the Hero section:
 
 Search `index.html` for these to update:
 - `ravikiran.vajj@gmail.com` — Your email (appears in 3 places)
-- `+919885544550` — Your phone number (appears in 2 places)
+- Phone number: removed from the site on purpose. Add it back only if you want it public.
 - `linkedin.com/in/ravi-kiran-vajjhala` — Your LinkedIn URL (appears in 3 places)
 
 ### Metrics (Numbers Strip)
@@ -302,7 +302,7 @@ netlify deploy --prod --dir .
 ## FAQ
 
 **Q: Do I need to install anything to edit the site?**
-No. Open the files in any text editor, make changes, and save. The site uses CDN-hosted libraries — no build step.
+No. Edit text in `scripts/content.js` (projects, skills, experience) or `index.html` (hero, about, contact), then run `npm run build` and deploy the `dist` folder (or push to GitHub if auto-deploy is on).
 
 **Q: Will my changes break the site?**
 If you follow the JavaScript object structure shown above, no. If you accidentally break JSON syntax (missing comma, unclosed quote), the affected section won't render — check browser console (F12) for errors.

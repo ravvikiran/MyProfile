@@ -48,8 +48,8 @@ xdg-open index.html
 A local server gives you a proper `localhost` URL (useful for testing forms and avoiding CORS issues).
 
 ```bash
-# Using npx (no install needed)
-npx serve .
+# Build once, then serve the production output
+npm install && npm run build && npx serve dist
 
 # Or with Python (if installed)
 python -m http.server 8000
@@ -73,13 +73,16 @@ MyProfile/
 ├── styles/
 │   └── main.css         # Custom CSS (animations, glassmorphism, theme)
 ├── scripts/
-│   └── main.js          # JavaScript (data, rendering, interactions)
+│   ├── content.js       # All site text: projects, skills, experience (edit here)
+│   └── main.js          # Rendering and interactions
 ├── public/
 │   └── favicon.svg      # Browser tab icon
+├── build.mjs            # Production build (minify into dist/)
+├── tests/               # Content checks + browser smoke test
+├── .github/workflows/   # CI: lint, build, test
 ├── package.json         # Minimal metadata for deployment platforms
 ├── vercel.json          # Vercel deployment configuration
-├── netlify.toml         # Netlify config (headers + blocks private .md files)
-├── .vercelignore        # Keeps private notes/tooling out of Vercel deploys
+├── netlify.toml         # Netlify config (build, headers)
 ├── .gitignore           # Git ignore rules
 ├── README.md            # This file
 └── USERMANUAL.md        # End-user guide for managing the site
@@ -108,7 +111,7 @@ Or connect your GitHub repository to Vercel for automatic deployments on push.
 
 **Option A: Drag & Drop**
 1. Go to https://app.netlify.com/drop
-2. Drag only the site files: `index.html`, `404.html`, `sw.js`, `manifest.json`, `netlify.toml`, `styles/`, `scripts/`, `public/`. Don't drop the whole folder; it would upload `node_modules/` and your private notes.
+2. Run `npm run build`, then drag the generated `dist/` folder (not the project folder). `dist/` contains only the public, minified site.
 3. You'll get a live URL immediately
 
 **Option B: CLI**
@@ -213,3 +216,17 @@ The color palette is defined as CSS custom properties (`--color-navy`, `--color-
 ## License
 
 Personal portfolio — all rights reserved by Ravikiran Vajjhala.
+
+---
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Minifies CSS/JS and copies public files to `dist/` |
+| `npm run lint` | HTML, CSS and JS syntax checks |
+| `npm test` | Content checks plus a browser smoke test (needs Chrome or Edge; set `CHROME_PATH` if not auto-detected) |
+| `npm run lighthouse` | Lighthouse report against http://localhost:3000 |
+
+Content lives in `scripts/content.js`. Edit text there. GitHub Actions (`.github/workflows/ci.yml`) runs lint, build and tests on every push.
+

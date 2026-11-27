@@ -76,8 +76,8 @@ Vercel is the simplest option — it auto-detects static sites and deploys in un
 1. **Project Name:** Leave as-is or customize (this becomes your URL: `yourname.vercel.app`)
 2. **Framework Preset:** Select **"Other"** (it's a static site, not Next.js)
 3. **Root Directory:** Leave as `./` (default)
-4. **Build Command:** Leave empty (no build step needed)
-5. **Output Directory:** Leave as `./` or set to `.`
+4. **Build Command:** `npm run build` (already set in `vercel.json`)
+5. **Output Directory:** `dist` (already set in `vercel.json`)
 6. Click **"Deploy"**
 
 **Step 4:** Wait for deployment
@@ -140,7 +140,7 @@ This is the absolute fastest way to get your site live — drag and drop.
 
 **Step 2:** Drag your project folder
 1. Open File Explorer and navigate to your `MyProfile` folder
-2. Drag the **entire folder** onto the Netlify Drop page
+2. Run `npm run build`, then drag the **`dist` folder** (not the project folder) onto the Netlify Drop page
 3. Drop it in the designated area
 
 **Step 3:** Wait 10-20 seconds
@@ -175,8 +175,8 @@ This is the absolute fastest way to get your site live — drag and drop.
 **Step 4:** Configure build settings
 1. **Branch to deploy:** `main`
 2. **Base directory:** Leave empty
-3. **Build command:** Leave empty (no build needed)
-4. **Publish directory:** `.` (just a dot)
+3. **Build command:** `npm ci && npm run build` (already set in `netlify.toml`)
+4. **Publish directory:** `dist` (already set in `netlify.toml`)
 5. Click **"Deploy site"**
 
 **Step 5:** Wait for deployment
@@ -314,10 +314,10 @@ netlify deploy --prod --dir .
 | Problem | Solution |
 |---------|----------|
 | "Repository not found" when importing | Make sure the repo is public, or grant Vercel/Netlify access to private repos |
-| Site shows blank page after deploy | Check that the publish/output directory is set to `.` (dot) not `public` or `dist` |
+| Site shows blank page after deploy | Check that the publish/output directory is `dist` and that the build command ran |
 | CSS not loading on deployed site | Hard-refresh (Ctrl+Shift+R). If an old version persists, bump `CACHE_NAME` in `sw.js` and redeploy. |
 | Custom domain not working | DNS propagation can take up to 48 hours (usually 5-30 min). Verify records are correct. |
-| "Build failed" error | Ensure build command is empty — this is a static site with no build step |
+| "Build failed" error | Run `npm ci && npm run build` locally to reproduce. The build only needs Node 20+. |
 | Changes not showing after push | Check the deploy logs in Vercel/Netlify dashboard. Ensure you pushed to the `main` branch. |
 | Form submissions not arriving | Replace the Formspree placeholder URL with your actual form endpoint |
 

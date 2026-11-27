@@ -1,27 +1,31 @@
 {
-  "name": "ravikiran-portfolio",
-  "version": "2.0.0",
-  "description": "Portfolio website for Ravikiran Vajjhala - Solutions Architect & Engineering Leader. Features particle animations, command palette, PWA support, and modern glassmorphism UI.",
-  "scripts": {
-    "dev": "npx serve . -l 3000",
-    "build": "echo 'Static site - no build needed'",
-    "lint:html": "npx htmlhint index.html",
-    "lint:css": "npx stylelint \"styles/**/*.css\"",
-    "lint": "npm run lint:html && npm run lint:css",
-    "lighthouse": "npx lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html"
-  },
-  "devDependencies": {
-    "htmlhint": "^1.1.4",
-    "stylelint": "^16.6.1",
-    "stylelint-config-standard": "^36.0.0"
-  },
-  "keywords": [
-    "portfolio",
-    "solutions-architect",
-    "pwa",
-    "glassmorphism",
-    "particles"
-  ],
-  "author": "Ravikiran Vajjhala",
-  "license": "MIT"
+    "name": "ravikiran-portfolio",
+    "version": "2.0.0",
+    "description": "Portfolio website for Ravikiran Vajjhala, Solutions Architect and Engineering Leader.",
+    "scripts": {
+        "dev": "node build.mjs && npx --yes serve dist -l 3000",
+        "dev:src": "npx --yes serve . -l 3000",
+        "build": "node build.mjs",
+        "lint:html": "htmlhint index.html 404.html",
+        "lint:css": "stylelint \"styles/**/*.css\"",
+        "lint:js": "node --check scripts/content.js && node --check scripts/main.js && node --check sw.js",
+        "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
+        "test": "node --test \"tests/**/*.test.mjs\"",
+        "lighthouse": "npx --yes lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html"
+    },
+    "devDependencies": {
+        "esbuild": "^0.28.2",
+        "htmlhint": "^1.1.4",
+        "puppeteer-core": "^25.19.0",
+        "stylelint": "^16.6.1",
+        "stylelint-config-standard": "^36.0.0"
+    },
+    "keywords": [
+        "portfolio",
+        "solutions-architect",
+        "pwa"
+    ],
+    "author": "Ravikiran Vajjhala",
+    "license": "MIT"
 }
+

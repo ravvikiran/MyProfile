@@ -168,6 +168,16 @@ body {
   .hero-orb {
     animation: none !important;
   }
+
+  /* No lift/slide on hover or when a project panel opens */
+  .card-hover:hover,
+  .metric-card:hover {
+    transform: none !important;
+  }
+
+  .project-detail {
+    transition: none !important;
+  }
 }
 
 /* --- Custom Scrollbar --- */
@@ -1234,8 +1244,11 @@ html.light body {
 
 html.light .text-slate-200 { color: #1e293b; }
 html.light .text-slate-300 { color: #374151; }
-html.light .text-slate-400 { color: #6b7280; }
-html.light .text-slate-500 { color: #6b7280; } /* raised from #9ca3af (2.54:1) to meet AA */
+
+/* Slate text on light backgrounds: all >= 4.5:1 even on #f0f0f0 */
+html.light .text-slate-400 { color: #565f6e; }
+html.light .text-slate-500 { color: #4b5563; }
+html.light .text-slate-600 { color: #4b5563; }
 html.light .text-white { color: #0f172a; }
 html.light .bg-navy { background-color: #ffffff; }
 html.light .border-white\/5 { border-color: rgba(0, 0, 0, 0.05); }
